@@ -632,9 +632,10 @@ $("btnEjemplo").addEventListener("click",function(){
 });
 /* Android puede invalidar el File temporal (content://) después de
    elegirlo: al leerlo más tarde sale "file or directory could not be
-   found". Por eso se hace slice() de inmediato, antes de limpiar el
-   selector, y se guarda una copia propia en memoria. El reproductor y
-   el análisis usan esa copia, nunca el archivo temporal original. */
+   found", sobre todo al leer trozos slice() con arrayBuffer(). Por
+   eso se lee el archivo completo de inmediato con FileReader, antes
+   de limpiar el selector, y se guarda una copia propia en memoria.
+   El reproductor y el análisis usan esa copia, nunca el temporal. */
 var copiaAudioSeq=0;
 function archivoDesdePartes(partes,nombre,tipo,fecha){
   try{return new File(partes,nombre,{type:tipo||"",lastModified:fecha||Date.now()});}
@@ -644,48 +645,70 @@ function archivoDesdePartes(partes,nombre,tipo,fecha){
     return b;
   }
 }
-function copiarAudioSeleccionado(copiaSlice,nombre,tipo,fecha,progreso){
-  /* TODOS los formatos, incluido un WAV de 35 MB o más: leer los
-     bytes AHORA MISMO, por trozos de 1 MB, mientras el permiso
-     temporal de Android sigue vivo, y armar un Blob/File propio en
-     memoria. Nunca se guarda el slice content:// para leerlo después:
-     eso es lo que producía "file or directory could not be found"
-     al reproducir o analizar. La copia en memoria conserva la
-     calidad original byte por byte; el análisis WAV sigue leyendo
-     esa copia por trozos. */
-  var partes=[],pos=0,TROZO=1048576,ultimoPct=-1;
-  function avisar(){
+function copiarAudioSeleccionado(archivo,nombre,tipo,fecha,progreso){
+  /* Lectura inmediata del archivo COMPLETO con FileReader, sin
+     slice() ni trozos con arrayBuffer(): en Android/Chrome los
+     trozos slice() de un content:// pueden lanzar "file or
+     directory could not be found" aunque la página ya esté
+     publicada en Vercel. FileReader lee el File original tal cual
+     lo entregó el selector. Si FileReader fallara, respaldo con
+     stream reader sobre el mismo archivo original. */
+  function avisar(hecho,total){
     if(!progreso)return;
-    var pct=copiaSlice.size?Math.min(100,Math.round(100*pos/copiaSlice.size)):100;
-    if(pct!==ultimoPct){ultimoPct=pct;progreso(pct,pos,copiaSlice.size);}
+    var pct=total?Math.min(100,Math.round(100*hecho/total)):0;
+    progreso(pct,hecho,total||archivo.size);
   }
-  function siguiente(){
-    avisar();
-    if(pos>=copiaSlice.size)
-      return Promise.resolve(archivoDesdePartes(partes,nombre,tipo,fecha));
-    var hasta=Math.min(copiaSlice.size,pos+TROZO);
-    return leerTrozo(copiaSlice.slice(pos,hasta)).then(function(buf){
-      if(buf.byteLength!==hasta-pos)
-        throw new Error("copia incompleta: "+buf.byteLength+" de "+(hasta-pos)+" bytes en un trozo");
-      partes.push(buf); pos=hasta; avisar();
-      /* Ceder el turno para que el % de copia se pinte en pantalla. */
-      return new Promise(function(r){setTimeout(r,0);}).then(siguiente);
-    });
+  function porStream(errorPrevio){
+    if(!archivo.stream)return Promise.reject(errorPrevio||new Error("FileReader no pudo leer el archivo"));
+    var reader;
+    try{reader=archivo.stream().getReader();}
+    catch(e){return Promise.reject(errorPrevio||e);}
+    var partes=[],hecho=0;
+    function siguiente(){
+      return reader.read().then(function(r){
+        if(r.done){
+          if(archivo.size&&hecho!==archivo.size)
+            throw new Error("copia incompleta: "+hecho+" de "+archivo.size+" bytes");
+          avisar(hecho,archivo.size);
+          return archivoDesdePartes(partes,nombre,tipo,fecha);
+        }
+        if(r.value&&r.value.byteLength){partes.push(r.value);hecho+=r.value.byteLength;avisar(hecho,archivo.size);}
+        return siguiente();
+      });
+    }
+    return siguiente().catch(function(e){throw errorPrevio||e;});
   }
-  return siguiente();
+  return new Promise(function(resolve,reject){
+    var fr;
+    try{fr=new FileReader();}catch(e){porStream(e).then(resolve,reject);return;}
+    fr.onprogress=function(ev){avisar(ev.loaded,ev.total||archivo.size);};
+    fr.onload=function(){
+      var buf=fr.result;
+      if(!buf||typeof buf.byteLength!=="number"){porStream(new Error("FileReader no devolvió bytes")).then(resolve,reject);return;}
+      if(archivo.size&&buf.byteLength!==archivo.size){
+        porStream(new Error("copia incompleta: "+buf.byteLength+" de "+archivo.size+" bytes")).then(resolve,reject);return;
+      }
+      avisar(buf.byteLength,archivo.size);
+      resolve(archivoDesdePartes([buf],nombre,tipo,fecha));
+    };
+    fr.onerror=function(){porStream(fr.error||new Error("FileReader no pudo leer el archivo")).then(resolve,reject);};
+    fr.onabort=function(){porStream(new Error("lectura cancelada")).then(resolve,reject);};
+    try{fr.readAsArrayBuffer(archivo);}
+    catch(e){porStream(e).then(resolve,reject);}
+  });
 }
 $("inputAudio").addEventListener("change",function(){
   var input=this, f=input.files&&input.files[0]; if(!f)return;
   var seq=++copiaAudioSeq;
   var nombre=f.name||"cancion", tamano=f.size, tipo=f.type||"", fecha=f.lastModified;
-  /* Copia slice inmediata, ANTES de limpiar el selector. */
-  var copiaSlice=f.slice(0,f.size,tipo);
+  /* Leer el File original de inmediato, ANTES de limpiar el
+     selector, y sin hacerle slice(). */
   input.disabled=true;
   $("btnAnalizar").disabled=true;
   $("btnSeparar").disabled=true; $("btnExtraerMuestras").disabled=true;
   mostrarEstado("nombreArchivo","info",
     "Archivo: "+nombre+" ("+(tamano/1048576).toFixed(1)+" MB). Copiándolo completo a la memoria de la página: 0%. No cierres la página…");
-  copiarAudioSeleccionado(copiaSlice,nombre,tipo,fecha,function(pct,hecho,total){
+  copiarAudioSeleccionado(f,nombre,tipo,fecha,function(pct,hecho,total){
     if(seq!==copiaAudioSeq)return;
     mostrarEstado("nombreArchivo","info",
       "Archivo: "+nombre+" ("+(tamano/1048576).toFixed(1)+" MB). Copiándolo completo a la memoria de la página: "+pct+"% ("+(hecho/1048576).toFixed(1)+" de "+(total/1048576).toFixed(1)+" MB). No cierres la página…");
@@ -746,7 +769,6 @@ function fft(re,im){
    No se carga el archivo completo en memoria (un WAV de 35 MB
    decodificado a 44.1 kHz estéreo puede tumbar el teléfono). */
 function leerTrozo(blob){
-  if(blob.arrayBuffer)return blob.arrayBuffer();
   return new Promise(function(resolve,reject){
     var fr=new FileReader();
     fr.onload=function(){resolve(fr.result);};
@@ -1715,7 +1737,7 @@ function decodificarMuestra(entry){
   var ctx=estado.audioCtx;
   if(!ctx&&window.OfflineAudioContext)ctx=new OfflineAudioContext(1,1,44100);
   if(!ctx)return Promise.resolve(null);
-  return entry.blob.arrayBuffer().then(function(buf){
+  return leerTrozo(entry.blob).then(function(buf){
     return ctx.decodeAudioData(buf.slice(0));
   }).then(function(audio){entry.buffer=audio;return audio;}).catch(function(){return null;});
 }
