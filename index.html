@@ -28,40 +28,40 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding-bottom:calc(190px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  padding-bottom:calc(180px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
 }
 main{max-width:820px;margin:0 auto;padding:16px 14px 10px}
-h1{font-size:clamp(26px,6vw,38px);line-height:1.12;margin:6px 0 8px;letter-spacing:-.02em}
-h2{font-size:20px;margin:0}
+h1{font-size:clamp(24px,5.5vw,34px);line-height:1.12;margin:6px 0 8px;letter-spacing:-.02em}
+h2{font-size:19px;margin:0}
 p{line-height:1.5}
-.lead{color:var(--mut);margin:0 0 14px;font-size:16px}
+.lead{color:var(--mut);margin:0 0 14px;font-size:15.5px}
 .aviso{
   background:var(--warn-soft);color:var(--warn-ink);border:1px solid var(--line);
-  border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;margin-bottom:14px;
+  border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px;
 }
 .aviso>b:first-child{display:block;margin-bottom:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:7px 12px;font-size:13.5px;font-weight:600;box-shadow:var(--shadow)}
+  padding:6px 11px;font-size:13px;font-weight:600;box-shadow:var(--shadow)}
 .chip.on{background:var(--teal-soft);border-color:var(--acc2)}
 details.sec{
-  background:var(--card);border:1px solid var(--line);border-radius:18px;
-  margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  margin-bottom:12px;box-shadow:var(--shadow);overflow:hidden;
 }
 details.sec>summary{
-  list-style:none;cursor:pointer;padding:16px;min-height:56px;
-  display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;
+  list-style:none;cursor:pointer;padding:14px 16px;min-height:52px;
+  display:flex;align-items:center;gap:10px;font-size:17.5px;font-weight:800;
 }
 details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary .flecha{margin-left:auto;color:var(--mut);transition:transform .2s;font-size:15px}
+details.sec>summary .flecha{margin-left:auto;color:var(--mut);transition:transform .2s;font-size:14px}
 details.sec[open]>summary .flecha{transform:rotate(180deg)}
-.secbody{padding:2px 16px 18px}
-.secbody>p{color:var(--mut);margin:4px 0 12px;font-size:15px}
+.secbody{padding:2px 14px 16px}
+.secbody>p{color:var(--mut);margin:4px 0 12px;font-size:14.5px}
 button{font:inherit;cursor:pointer}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:54px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-weight:700;font-size:16px;text-align:center;
+  min-height:48px;padding:10px 15px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-align:center;
 }
 .btn:active{transform:scale(.98)}
 .btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -69,60 +69,60 @@ button{font:inherit;cursor:pointer}
 .btn.teal{background:var(--acc2);border-color:var(--acc2);color:#fff}
 @media (prefers-color-scheme: dark){.btn.teal{color:#04211d}}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.btnrow .btn{flex:1 1 150px}
+.btnrow{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.btnrow .btn{flex:1 1 140px}
 .stage{
-  background:var(--stage);color:var(--stage-ink);border-radius:16px;
-  padding:18px 14px 14px;text-align:center;margin-bottom:12px;
+  background:var(--stage);color:var(--stage-ink);border-radius:15px;
+  padding:16px 12px 12px;text-align:center;margin-bottom:10px;
 }
-.nota-grande{font-size:clamp(56px,17vw,92px);font-weight:900;line-height:1;letter-spacing:-.02em}
-.nota-sub{color:#d6c7b4;font-size:15px;margin-top:6px;min-height:22px}
-.aguja-wrap{max-width:340px;margin:14px auto 2px}
-.aguja-escala{display:flex;justify-content:space-between;font-size:11.5px;color:#b8a892;padding:0 2px}
-.aguja-pista{position:relative;height:34px}
-.aguja-centro{position:absolute;left:50%;top:2px;width:3px;height:26px;background:#4ade80;transform:translateX(-50%);border-radius:2px}
-.aguja{position:absolute;left:50%;bottom:0;width:4px;height:32px;background:#fb923c;border-radius:2px;
+.nota-grande{font-size:clamp(52px,16vw,86px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.nota-sub{color:#d6c7b4;font-size:14.5px;margin-top:6px;min-height:20px}
+.aguja-wrap{max-width:340px;margin:12px auto 2px}
+.aguja-escala{display:flex;justify-content:space-between;font-size:11px;color:#b8a892;padding:0 2px}
+.aguja-pista{position:relative;height:32px}
+.aguja-centro{position:absolute;left:50%;top:2px;width:3px;height:24px;background:#4ade80;transform:translateX(-50%);border-radius:2px}
+.aguja{position:absolute;left:50%;bottom:0;width:4px;height:30px;background:#fb923c;border-radius:2px;
   transform-origin:50% 100%;transform:translateX(-50%) rotate(0deg);transition:transform .12s}
-.medidor{height:14px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 4px}
+.medidor{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:6px 0 4px}
 .medidor>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),#eab308,var(--bad));transition:width .1s}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.dato{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.dato small{display:block;color:var(--mut);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.dato b{font-size:20px}
-canvas#espectro{width:100%;height:110px;display:block;background:var(--stage);border-radius:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.dato{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.dato small{display:block;color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.dato b{font-size:18px}
+canvas#espectro{width:100%;height:100px;display:block;background:var(--stage);border-radius:12px}
 label.filebtn{flex:1 1 100%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-input[type=file]{display:block;width:100%;min-height:54px;margin:10px 0;padding:12px;border:2px dashed var(--acc);border-radius:14px;background:var(--acc-soft);color:var(--ink);font:inherit;font-weight:700}
-audio{width:100%;margin:10px 0;min-height:44px}
-input[type=range]{width:100%;min-height:44px;accent-color:var(--acc)}
-.rango-label{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-top:8px}
-.estado{font-size:15px;line-height:1.5;border-radius:12px;padding:11px 13px;margin:10px 0;display:none}
+input[type=file]{display:block;width:100%;min-height:48px;margin:8px 0;padding:10px;border:2px dashed var(--acc);border-radius:13px;background:var(--acc-soft);color:var(--ink);font:inherit;font-weight:700;font-size:14.5px}
+audio{width:100%;margin:8px 0;min-height:40px}
+input[type=range]{width:100%;min-height:40px;accent-color:var(--acc)}
+.rango-label{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-top:6px}
+.estado{font-size:14px;line-height:1.45;border-radius:11px;padding:10px 12px;margin:8px 0;display:none}
 .estado.show{display:block}
 .estado.info{background:var(--teal-soft)}
 .estado.error{background:var(--bad-soft);color:var(--bad)}
 .estado.ok{background:var(--good-soft);color:var(--good)}
-.timeline{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;max-height:160px;overflow-y:auto;padding:2px}
 .nchip{
-  background:var(--acc-soft);border:1.5px solid transparent;border-radius:11px;
-  padding:7px 10px;font-weight:800;font-size:15px;line-height:1.25;text-align:center;min-width:52px;
+  background:var(--acc-soft);border:1.5px solid transparent;border-radius:10px;
+  padding:6px 9px;font-weight:800;font-size:14px;line-height:1.2;text-align:center;min-width:48px;
 }
-.nchip small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.nchip small{display:block;font-weight:600;color:var(--mut);font-size:11px}
 .nchip.playing{border-color:var(--acc);background:var(--acc);color:#fff}
 .nchip.playing small{color:#ffe9d6}
 .nchip.actual{border-color:var(--acc2);outline:2px solid var(--acc2)}
 .nchip.bien{background:var(--good-soft);color:var(--good)}
 .nchip.mal{background:var(--bad-soft);color:var(--bad)}
-.cchip{background:var(--teal-soft);border-radius:11px;padding:7px 10px;font-weight:800;font-size:14.5px;text-align:center;min-width:58px}
-.cchip small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
-.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px;margin:12px 0}
-.inst-btn{min-height:58px;border-radius:14px;border:2px solid var(--line);background:var(--bg);
-  color:var(--ink);font-weight:800;font-size:15px;padding:8px 6px;line-height:1.25}
+.cchip{background:var(--teal-soft);border-radius:10px;padding:6px 9px;font-weight:800;font-size:13.5px;text-align:center;min-width:52px}
+.cchip small{display:block;font-weight:600;color:var(--mut);font-size:11px}
+.inst-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:7px;margin:10px 0}
+.inst-btn{min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);
+  color:var(--ink);font-weight:800;font-size:14px;padding:6px 5px;line-height:1.2}
 .inst-btn.sel{border-color:var(--acc);background:var(--acc-soft)}
 pre.tab{
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11.5px,3.4vw,14px);
-  background:var(--stage);color:#fde68a;border-radius:12px;padding:12px 10px;
-  overflow:hidden;white-space:pre;line-height:1.55;margin:10px 0;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(11px,3.2vw,13.5px);
+  background:var(--stage);color:#fde68a;border-radius:11px;padding:10px 8px;
+  overflow-x:auto;white-space:pre;line-height:1.5;margin:8px 0;
 }
-.piano{position:relative;height:168px;margin:12px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.piano{position:relative;height:156px;margin:10px 0;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
 .piano .blancas{display:flex;height:100%}
 .piano .blanca{flex:1;background:#fffdf5;border-right:1px solid #d8d0bf;position:relative}
 .piano .blanca:last-child{border-right:0}
@@ -131,47 +131,47 @@ pre.tab{
 .piano .marcada{background:#fdba74 !important}
 .piano .negra.marcada{background:#ea580c !important}
 .piano .sonando{background:var(--acc2) !important}
-.bateria{margin:12px 0}
-.bateria .fila{display:grid;grid-template-columns:64px repeat(16,1fr);gap:3px;align-items:center;margin-bottom:5px}
-.bateria .fila b{font-size:12.5px}
-.bateria .paso{height:30px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
+.bateria{margin:10px 0}
+.bateria .fila{display:grid;grid-template-columns:58px repeat(16,1fr);gap:2px;align-items:center;margin-bottom:4px}
+.bateria .fila b{font-size:12px}
+.bateria .paso{height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
 .bateria .paso.on{background:var(--acc);border-color:var(--acc)}
 .bateria .paso.beat{border-color:var(--mut)}
-.bateria .nums{display:grid;grid-template-columns:64px repeat(16,1fr);gap:3px;font-size:10.5px;color:var(--mut);text-align:center;margin-bottom:4px}
-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left}
-th{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-.acordes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:10px 0}
-.acorde-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.acorde-card b{font-size:18px}
-.acorde-card .forma{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;letter-spacing:3px;margin-top:4px}
-.acorde-card small{color:var(--mut)}
-.seg{display:flex;gap:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin:12px 0}
-.seg button{flex:1;min-height:52px;border:0;background:var(--bg);color:var(--ink);font-weight:800;font-size:15.5px}
+.bateria .nums{display:grid;grid-template-columns:58px repeat(16,1fr);gap:2px;font-size:10px;color:var(--mut);text-align:center;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.acordes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin:8px 0}
+.acorde-card{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:9px;text-align:center}
+.acorde-card b{font-size:17px}
+.acorde-card .forma{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;letter-spacing:2px;margin-top:4px}
+.acorde-card small{color:var(--mut);font-size:11.5px}
+.seg{display:flex;gap:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.seg button{flex:1;min-height:46px;border:0;background:var(--bg);color:var(--ink);font-weight:800;font-size:14.5px}
 .seg button.sel{background:var(--acc);color:#fff}
 @media (prefers-color-scheme: dark){.seg button.sel{color:#1d1005}}
-.feedback{font-size:19px;font-weight:800;text-align:center;padding:14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin:12px 0;line-height:1.4}
+.feedback{font-size:17px;font-weight:800;text-align:center;padding:12px;border-radius:13px;background:var(--bg);border:1px solid var(--line);margin:10px 0;line-height:1.4}
 .feedback.bien{background:var(--good-soft);color:var(--good)}
 .feedback.mal{background:var(--bad-soft);color:var(--bad)}
-ol.pasos{line-height:1.65;padding-left:22px;margin:8px 0}
+ol.pasos{line-height:1.6;padding-left:20px;margin:8px 0;font-size:14.5px}
 ol.pasos li{margin-bottom:6px}
-.nota-pie{color:var(--mut);font-size:13.5px;line-height:1.55}
-select{width:100%;min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:10px 12px;margin:8px 0}
+.nota-pie{color:var(--mut);font-size:13px;line-height:1.5}
+select{width:100%;min-height:48px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;padding:8px 11px;margin:6px 0}
 a.btn{text-decoration:none}
 a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
-.stembox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
-.stembox h3{margin:0 0 4px;font-size:17px}
-.liblist{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.stembox{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:11px;margin:8px 0}
+.stembox h3{margin:0 0 4px;font-size:15.5px}
+.liblist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 </style>
 </head>
 <body>
 <main>
   <h1>Saca las notas de una canción y practica hasta que te salgan</h1>
-  <p class="lead">Por micrófono o importando el audio. Te da la melodía, los acordes, el ritmo y cómo tocarla en guitarra, requinto, piano, batería, bajo sexto, guitarrón, tololoche, acordeón, vihuela, violín, trompeta y flauta. También separa voz e instrumentos de forma aproximada y aprende sonidos reales de las canciones que importas.</p>
+  <p class="lead">Importa tu canción (MP3 o WAV), aísla la pista que quieras ensayar y practica guitarra, requinto, mariachi, piano y más. Todo se analiza en tu teléfono.</p>
 
   <div class="aviso">
-    <b>⚠️ Lo que sí y lo que no puede hacer esta página</b>
-    Una página web <b>no puede capturar el audio interno</b> de Suno ni de otra app en segundo plano. Si la música suena por la <b>bocina</b> del teléfono, el micrófono la escucha y detecta las notas; con <b>audífonos no</b> la escucha. Lo más exacto es <b>descargar el MP3 de Suno e importarlo aquí</b>. Las notas de una canción completa son una <b>guía estimada</b> (la melodía principal), no una partitura perfecta. Si el micrófono aparece bloqueado en la vista previa del chat, abre la página en <b>Chrome</b> o súbela a Netlify/Vercel y ahí sí funciona.
+    <b>⚠️ Importante antes de empezar</b>
+    Si importas desde la galería de Android, la página <b>copia el audio a memoria al instante</b> para que no falle aunque cambies de app. Funciona con MP3, WAV (incluso de 35 MB), M4A, OGG y WEBM. Si es WMA, conviértelo a MP3. Para practicar con el micrófono, abre esta página en Chrome o súbela a Netlify/Vercel.
   </div>
 
   <div class="chips">
@@ -184,7 +184,7 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   <details class="sec">
     <summary>🎤 1. Micrófono en vivo <span class="flecha">▾</span></summary>
     <div class="secbody">
-      <p>Activa el micrófono y canta, toca tu instrumento o pon la música en la bocina: aquí ves la nota en grande, si está afinada y el acorde probable.</p>
+      <p>Activa el micrófono y canta, toca tu instrumento o pon la música en la bocina: aquí ves la nota en grande y si está afinada.</p>
       <div class="stage">
         <div class="nota-grande" id="notaGrande">—</div>
         <div class="nota-sub" id="notaSub">Activa el micrófono para empezar</div>
@@ -200,33 +200,37 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
         <div class="dato"><small>Nivel de sonido</small><b id="datoNivel">0%</b></div>
       </div>
       <div class="medidor"><i id="barraNivel"></i></div>
-      <canvas id="espectro" width="720" height="220" aria-label="Espectro del sonido"></canvas>
+      <canvas id="espectro" width="720" height="220"></canvas>
       <div class="btnrow">
         <button class="btn primary" id="btnMic">🎤 Activar micrófono</button>
-        <button class="btn" id="btnGuardarNota" disabled>➕ Guardar nota en la melodía</button>
+        <button class="btn" id="btnGuardarNota" disabled>➕ Guardar nota</button>
       </div>
       <div class="estado" id="estadoMic"></div>
-      <p class="nota-pie">Guardar nota va armando tu melodía nota por nota (útil si la tocas despacio en la guitarra). Esa melodía es la que luego ves en instrumentos y practicas abajo.</p>
     </div>
   </details>
 
   <!-- 2 IMPORTAR -->
   <details class="sec" open>
-    <summary>📁 2. Importar una canción <span class="flecha">▾</span></summary>
+    <summary>📁 2. Importar canción (una o varias) <span class="flecha">▾</span></summary>
     <div class="secbody">
-      <p>Sube el audio de la canción (MP3, WAV, WEBM, OGG o M4A). Se analiza en tu teléfono y te da la melodía con tiempos, los acordes, el tempo y la tonalidad probable.</p>
+      <p>Elige una o varias canciones. Se copian al instante para que no fallen en Android. Puedes analizarlas todas o una por una; en pantalla se trabaja con <b>una sola canción activa</b> a la vez.</p>
       <div class="btnrow">
-        <label class="btn primary filebtn" for="inputAudio">📁 Elegir audio de la canción</label>
-        <input type="file" id="inputAudio" accept="audio/*">
-        <button class="btn" id="btnEjemplo">🎹 Probar con melodía de ejemplo</button>
+        <label class="btn primary filebtn" for="inputAudio">📁 Elegir audio(s) de la canción</label>
+        <input type="file" id="inputAudio" accept="audio/*,.mp3,.wav,audio/mpeg,audio/wav" multiple>
+        <button class="btn" id="btnEjemplo">🎹 Ejemplo en Do mayor</button>
       </div>
-      <div class="estado info show" id="nombreArchivo">Todavía no eliges archivo. La melodía de ejemplo en Do mayor ya está cargada para que pruebes los instrumentos y la práctica.</div>
+      <div class="estado info show" id="nombreArchivo">Todavía no eliges archivo. La melodía de ejemplo en Do mayor ya está cargada.</div>
+      <div class="liblist" id="listaCanciones"></div>
+      <div class="btnrow" id="filaCola" style="display:none">
+        <button class="btn teal" id="btnAnalizarTodas">🔍 Analizar todas las canciones</button>
+        <button class="btn" id="btnQuitarLista">🗑️ Vaciar lista</button>
+      </div>
+
       <audio id="reproductor" controls preload="metadata"></audio>
       <div class="rango-label"><span>Sensibilidad del análisis</span><span id="sensValor">6</span></div>
-      <input type="range" id="sensibilidad" min="1" max="10" step="1" value="6" aria-label="Sensibilidad del análisis">
-      <p class="nota-pie">Si salen pocas notas, sube la sensibilidad. Si salen notas de ruido entre silencios, bájala y vuelve a analizar.</p>
+      <input type="range" id="sensibilidad" min="1" max="10" step="1" value="6">
       <div class="btnrow">
-        <button class="btn teal" id="btnAnalizar" disabled>🔍 Analizar canción y darme las notas</button>
+        <button class="btn primary" id="btnAnalizar" disabled>🔍 Analizar canción activa y darme las notas</button>
       </div>
       <div class="estado" id="estadoAnalisis"></div>
       <div class="grid2">
@@ -235,37 +239,55 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
         <div class="dato"><small>Notas detectadas</small><b id="datoNumNotas">0</b></div>
         <div class="dato"><small>Duración</small><b id="datoDuracion">—</b></div>
       </div>
-      <h2 style="font-size:17px;margin-top:14px">🎵 Melodía (nota y segundo en que suena)</h2>
+      <h2 style="font-size:16px;margin-top:12px">🎵 Melodía (nota y segundo)</h2>
       <div class="timeline" id="lineaMelodia"></div>
-      <h2 style="font-size:17px;margin-top:14px">🎸 Acordes por tramo</h2>
+      <h2 style="font-size:16px;margin-top:12px">🎸 Acordes por tramo</h2>
       <div class="timeline" id="lineaAcordes"></div>
-      <p class="nota-pie">Los acordes se estiman cada medio segundo. En canciones con mucha batería o voces, tómalos como guía para acompañar, no como verdad absoluta.</p>
     </div>
   </details>
 
-
-  <!-- 2B SEPARAR Y APRENDER SONIDOS -->
+  <!-- 2B AISLAR PISTAS -->
   <details class="sec">
-    <summary>🎚️ Separar voz e instrumentos y sonidos reales <span class="flecha">▾</span></summary>
+    <summary>🎚️ 2B. Aislar pista para ensayar <span class="flecha">▾</span></summary>
     <div class="secbody">
-      <p>Con una canción importada puedes generar dos pistas aproximadas: <b>voz</b> e <b>instrumentos</b>. También puedes guardar pedacitos reales de esa canción como muestras de un instrumento, para que la melodía guía suene con ese timbre y no solo con bips.</p>
-      <div class="aviso"><b>🎧 Separación aproximada, no perfecta</b>Esto no es como tener las pistas originales del estudio. La página usa el centro del estéreo y las frecuencias típicas de la voz para apartarla; puede quedar algo de voz en los instrumentos y algo de instrumentos en la voz, sobre todo si la canción es mono o está muy mezclada. Las muestras reales también pueden traer un poco del resto de la mezcla.</div>
+      <p>Separa la canción activa en pistas aproximadas por frecuencia y estéreo para ensayar un instrumento a la vez.</p>
+      <div class="aviso"><b>🎧 Separación aproximada</b>No es IA de estudio (tipo Moises/Demucs), sino filtros por banda y centro estéreo. Sirve para bajar la voz y ensayar guitarra o aislar el bajo; en canciones muy mezcladas queda algo de sangrado entre pistas.</div>
+      <label for="pistaAislar"><b>¿Qué pista quieres aislar?</b></label>
+      <select id="pistaAislar">
+        <option value="voz">🎤 Voz (centro, medios)</option>
+        <option value="inst">🎸 Instrumentos (sin voz)</option>
+        <option value="bajo">🎻 Bajo / Graves (40–250 Hz centro)</option>
+        <option value="bateria">🥁 Batería / Percusión (ataques y agudos)</option>
+        <option value="agudos">🎺 Agudos / Metales / Cuerdas agudas</option>
+        <option value="medios">🎸 Guitarra / Medios laterales</option>
+      </select>
       <div class="btnrow">
-        <button class="btn teal" id="btnSeparar" disabled>🎚️ Separar voz e instrumentos</button>
+        <button class="btn teal" id="btnSeparar" disabled>🎚️ Separar esta pista</button>
+        <button class="btn" id="btnBorrarPista">🗑️ Borrar pista</button>
       </div>
       <div class="estado" id="estadoSeparacion"></div>
       <div class="stembox">
-        <h3>🎤 Voz separada (aproximada)</h3>
-        <audio id="audioVoz" controls preload="metadata"></audio>
-        <a class="btn" id="descargarVoz" aria-disabled="true">⬇️ Descargar voz WAV</a>
+        <h3 id="tituloPista">Pista aislada</h3>
+        <audio id="audioPista" controls preload="metadata"></audio>
+        <div class="btnrow" style="margin-bottom:0">
+          <a class="btn" id="descargarPista" aria-disabled="true">⬇️ Descargar WAV</a>
+          <button class="btn" id="btnMezclaEnsayo">🎧 Mezclar con original</button>
+        </div>
       </div>
-      <div class="stembox">
-        <h3>🎸 Instrumentos / pista sin voz (aproximada)</h3>
-        <audio id="audioInstrumentos" controls preload="metadata"></audio>
-        <a class="btn" id="descargarInstrumentos" aria-disabled="true">⬇️ Descargar instrumentos WAV</a>
+      <div class="stembox" id="cajaMezcla" style="display:none">
+        <h3>🎛️ Mezcla para ensayar</h3>
+        <p class="nota-pie">Sube la pista aislada y baja la original para ensayar encima.</p>
+        <div class="rango-label"><span>Volumen pista aislada</span><span id="volPistaVal">80%</span></div>
+        <input type="range" id="volPista" min="0" max="100" value="80">
+        <div class="rango-label"><span>Volumen canción original</span><span id="volOrigVal">20%</span></div>
+        <input type="range" id="volOrig" min="0" max="100" value="20">
+        <div class="btnrow">
+          <button class="btn primary" id="btnPlayMezcla">▶️ Reproducir mezcla</button>
+          <button class="btn" id="btnStopMezcla">⏹️ Detener</button>
+        </div>
       </div>
-      <h2 style="font-size:18px;margin-top:18px">🧠 Biblioteca de sonidos reales</h2>
-      <p>Primero importa y analiza una canción. Elige qué sonido quieres aprender de esa canción y pulsa extraer: la página busca los tramos más limpios por nota, los guarda <b>en este teléfono/navegador</b> y los usa al tocar la melodía guía. Cada canción nueva puede mejorar las muestras si trae notas más limpias.</p>
+      <h2 style="font-size:16px;margin-top:16px">🧠 Biblioteca de sonidos reales</h2>
+      <p>Extrae muestras limpias de la canción activa para que la melodía guía suene con ese timbre.</p>
       <label for="instMuestra"><b>Aprender este sonido de la canción</b></label>
       <select id="instMuestra">
         <option value="guitarra">🎸 Guitarra acústica</option>
@@ -283,13 +305,12 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
         <option value="voz">🎤 Voz</option>
       </select>
       <div class="btnrow">
-        <button class="btn primary" id="btnExtraerMuestras" disabled>🧠 Extraer sonidos reales de esta canción</button>
+        <button class="btn primary" id="btnExtraerMuestras" disabled>🧠 Extraer sonidos reales</button>
         <button class="btn" id="btnProbarMuestras">🔊 Probar sonido</button>
         <button class="btn" id="btnBorrarMuestras">🗑️ Borrar biblioteca</button>
       </div>
       <div class="estado" id="estadoMuestras"></div>
-      <div class="liblist" id="listaMuestras"><span class="nota-pie">Biblioteca vacía por ahora: la melodía guía usa sonido sintetizado.</span></div>
-      <p class="nota-pie">Consejo: para aprender guitarra, importa una canción donde la guitarra se oiga clara; para voz, una donde cante una sola persona. Si eliges «Batería», se buscan golpes de bombo, tarola y platillo y se usan en el patrón de batería.</p>
+      <div class="liblist" id="listaMuestras"><span class="nota-pie">Biblioteca vacía: la melodía guía usa sonido sintetizado.</span></div>
     </div>
   </details>
 
@@ -297,20 +318,20 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   <details class="sec">
     <summary>🎸 3. Notas por instrumento <span class="flecha">▾</span></summary>
     <div class="secbody">
-      <p>Elige tu instrumento y mira cómo se toca la melodía cargada. Con «Escuchar melodía guía» suena nota por nota y se va marcando cuál va.</p>
+      <p>Elige tu instrumento y mira cómo se toca la melodía cargada.</p>
       <div class="inst-grid" id="instGrid">
         <button class="inst-btn sel" data-inst="guitarra">🎸 Guitarra acústica</button>
+        <button class="inst-btn" data-inst="requinto">🎸 Requinto</button>
+        <button class="inst-btn" data-inst="guitarron">🎻 Guitarrón</button>
+        <button class="inst-btn" data-inst="vihuela">🎸 Vihuela</button>
+        <button class="inst-btn" data-inst="tololoche">🎻 Tololoche</button>
+        <button class="inst-btn" data-inst="bajosexto">🪕 Bajo sexto</button>
+        <button class="inst-btn" data-inst="acordeon">🪗 Acordeón</button>
         <button class="inst-btn" data-inst="piano">🎹 Piano</button>
-        <button class="inst-btn" data-inst="bateria">🥁 Batería acústica</button>
-        <button class="inst-btn" data-inst="bajosexto">🪕 Bajo sexto / docerola</button>
+        <button class="inst-btn" data-inst="bateria">🥁 Batería</button>
         <button class="inst-btn" data-inst="violin">🎻 Violín</button>
         <button class="inst-btn" data-inst="trompeta">🎺 Trompeta</button>
         <button class="inst-btn" data-inst="flauta">🪈 Flauta</button>
-        <button class="inst-btn" data-inst="guitarron">🎻 Guitarrón</button>
-        <button class="inst-btn" data-inst="tololoche">🎻 Tololoche</button>
-        <button class="inst-btn" data-inst="acordeon">🪗 Acordeón</button>
-        <button class="inst-btn" data-inst="vihuela">🎸 Vihuela</button>
-        <button class="inst-btn" data-inst="requinto">🎸 Requinto</button>
       </div>
       <div class="btnrow">
         <button class="btn primary" id="btnGuia">▶️ Escuchar melodía guía</button>
@@ -325,13 +346,13 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
   <details class="sec">
     <summary>🎯 4. Práctica autocorregible <span class="flecha">▾</span></summary>
     <div class="secbody">
-      <p>La página te marca la nota que sigue, escucha tu instrumento por el micrófono y te corrige en vivo: si suena bien, si está alta o baja y cuántos semitonos moverte. Para que no se confunda con la canción, practica con la canción en pausa o con audífonos a volumen bajo.</p>
+      <p>La página te marca la nota que sigue, escucha tu instrumento y te corrige en vivo. Practica con la canción en pausa o con audífonos.</p>
       <div class="seg" id="segVelocidad">
-        <button data-vel="lenta" class="sel">🐢 Lenta (7 seg por nota)</button>
-        <button data-vel="normal">🎵 Normal (4 seg por nota)</button>
+        <button data-vel="lenta" class="sel">🐢 Lenta (7 s/nota)</button>
+        <button data-vel="normal">🎵 Normal (4 s/nota)</button>
       </div>
       <div class="stage">
-        <div style="font-size:14px;color:#d6c7b4;font-weight:700">TOCA ESTA NOTA</div>
+        <div style="font-size:13px;color:#d6c7b4;font-weight:700">TOCA ESTA NOTA</div>
         <div class="nota-grande" id="practicaEsperada">—</div>
         <div class="nota-sub" id="practicaTocada">Activa el micrófono y pulsa Iniciar práctica</div>
       </div>
@@ -344,1635 +365,9 @@ a.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
       <div class="timeline" id="practicaStrip"></div>
       <div class="btnrow">
         <button class="btn primary" id="btnPractica">🎯 Iniciar práctica</button>
-        <button class="btn" id="btnEscucharEsperada" disabled>🔊 Escuchar la nota</button>
-        <button class="btn" id="btnSaltar" disabled>⏭️ Saltar nota</button>
+        <button class="btn" id="btnEscucharEsperada" disabled>🔊 Escuchar nota</button>
+        <button class="btn" id="btnSaltar" disabled>⏭️ Saltar</button>
         <button class="btn" id="btnPracticaStop" disabled>⏹️ Terminar</button>
       </div>
-      <h2 style="font-size:17px;margin-top:14px">📌 Notas a repetir</h2>
-      <div class="timeline" id="listaRepetir"><span class="nota-pie">Todavía ninguna. Las que fallen aparecen aquí para repasarlas.</span></div>
-    </div>
-  </details>
-
-  <!-- 5 AYUDA -->
-  <details class="sec">
-    <summary>❓ 5. Cómo usarlo con Suno paso a paso <span class="flecha">▾</span></summary>
-    <div class="secbody">
-      <ol class="pasos">
-        <li><b>Lo más exacto:</b> en Suno descarga tu canción en MP3, vuelve aquí, elígela en «Importar una canción» y pulsa «Analizar». Te da melodía, acordes, tempo y tonalidad.</li>
-        <li><b>Sin descargar:</b> pon la canción en la bocina del teléfono (sin audífonos), activa el micrófono aquí y mira la nota en grande en vivo. Funciona, pero se mezcla con el ruido del cuarto.</li>
-        <li><b>Con audífonos</b> el micrófono no escucha la canción, así que no puede sacar sus notas; en cambio es la mejor forma de practicar, porque solo te escucha a ti.</li>
-        <li>Elige tu instrumento en la sección 3 para ver la tablatura o las teclas, y escucha la melodía guía.</li>
-        <li>En la sección 4 practica nota por nota: la página te corrige sola y te deja la lista de notas a repetir.</li>
-        <li>Si tu audio es <b>WMA</b> (Windows Media Audio) y el navegador no lo abre, conviértelo a MP3 y vuelve a importarlo. MP3, WAV, WEBM, OGG y M4A sí se analizan aquí.</li>
-        <li>Si el micrófono no se activa dentro de la vista previa del chat, abre esta página en Chrome o súbela a Netlify/Vercel: ahí el navegador sí da permiso de micrófono.</li>
-      </ol>
-    </div>
-  </details>
-
-  <p class="nota-pie">Todo el análisis se hace en tu teléfono: tu audio y tu voz no se suben a ningún servidor.</p>
-</main>
-<script>
-"use strict";
-/* ============ Utilidades musicales ============ */
-var NOMBRES=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
-function nombreNota(midi){return NOMBRES[((midi%12)+12)%12]+(Math.floor(midi/12)-1);}
-function nombreCorto(midi){return NOMBRES[((midi%12)+12)%12];}
-function midiAFreq(m){return 440*Math.pow(2,(m-69)/12);}
-function freqAMidi(f){return 69+12*Math.log2(f/440);}
-function fmtTiempo(s){var m=Math.floor(s/60),ss=Math.floor(s%60);return m+":"+(ss<10?"0":"")+ss;}
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-
-/* ============ Estado ============ */
-var estado={
-  melodia:[], acordes:[], bpm:92, tonalidad:"Do mayor", fuente:"ejemplo en Do mayor",
-  instrumento:"guitarra", archivo:null, archivoUrl:null, audioCtx:null, audioBuffer:null,
-  stems:{vozUrl:null,instUrl:null}, muestras:{}, bibliotecaLista:false,
-  mic:{activo:false,stream:null,analyser:null,raf:0,midi:null,freq:0,cents:0,nivel:0,acorde:"—",historial:[]},
-  guia:{sonando:false,timers:[],osc:null},
-  practica:{activa:false,idx:0,velocidad:"lenta",aciertos:0,intentos:0,repetir:{},
-            inicioNota:0,estableMidi:null,estableDesde:0,ultimoErrorMidi:null,ultimoErrorEn:0,timer:0}
-};
-
-function cargarEjemplo(){
-  var notas=[60,64,67,64,69,67,64,62,60,62,64,62,60,59,60,60];
-  var t=0; estado.melodia=notas.map(function(m,i){
-    var dur=(i===notas.length-1)?1.0:0.5; var n={midi:m,start:t,dur:dur}; t+=dur; return n;
-  });
-  estado.acordes=[
-    {root:0,minor:false,start:0},{root:9,minor:true,start:2},
-    {root:5,minor:false,start:4},{root:7,minor:false,start:6},
-    {root:0,minor:false,start:8}];
-  estado.bpm=92; estado.tonalidad="Do mayor"; estado.fuente="ejemplo en Do mayor";
-  refrescarTodo();
-}
-function refrescarTodo(){
-  $("chipMelodia").textContent="🎵 Melodía: "+estado.fuente+" ("+estado.melodia.length+" notas)";
-  $("chipTempo").textContent="🥁 Tempo: "+estado.bpm+" BPM";
-  $("datoBpm").textContent=estado.bpm+" BPM";
-  $("datoTonalidad").textContent=estado.tonalidad;
-  $("datoNumNotas").textContent=estado.melodia.length;
-  var dur=estado.melodia.length?estado.melodia[estado.melodia.length-1].start+estado.melodia[estado.melodia.length-1].dur:0;
-  $("datoDuracion").textContent=dur?fmtTiempo(dur):"—";
-  pintarLineaMelodia(); pintarLineaAcordes(); pintarGuiaStrip(); pintarInstrumento(); pintarPracticaStrip();
-}
-function pintarLineaMelodia(){
-  var el=$("lineaMelodia");
-  if(!estado.melodia.length){el.innerHTML='<span class="nota-pie">Sin notas todavía. Importa un audio o guarda notas con el micrófono.</span>';return;}
-  el.innerHTML=estado.melodia.slice(0,400).map(function(n,i){
-    return '<span class="nchip" data-nota-idx="'+i+'">'+nombreNota(n.midi)+'<small>'+fmtTiempo(n.start)+'</small></span>';
-  }).join("");
-}
-function nombreAcorde(a){return NOMBRES[a.root]+(a.minor?" menor":" mayor");}
-function pintarLineaAcordes(){
-  var el=$("lineaAcordes");
-  if(!estado.acordes.length){el.innerHTML='<span class="nota-pie">Sin acordes todavía.</span>';return;}
-  el.innerHTML=estado.acordes.slice(0,240).map(function(a){
-    return '<span class="cchip">'+nombreAcorde(a)+'<small>'+fmtTiempo(a.start)+'</small></span>';
-  }).join("");
-}
-function pintarGuiaStrip(){
-  $("guiaStrip").innerHTML=estado.melodia.slice(0,200).map(function(n,i){
-    return '<span class="nchip" data-guia-idx="'+i+'">'+nombreNota(n.midi)+'<small>'+(i+1)+'</small></span>';
-  }).join("");
-}
-function pintarPracticaStrip(){
-  var p=estado.practica;
-  $("practicaStrip").innerHTML=estado.melodia.slice(0,200).map(function(n,i){
-    var cls="nchip";
-    if(p.activa&&i===p.idx)cls+=" actual";
-    if(p.resultados&&p.resultados[i]==="bien")cls+=" bien";
-    if(p.resultados&&p.resultados[i]==="mal")cls+=" mal";
-    return '<span class="'+cls+'">'+nombreNota(n.midi)+'<small>'+(i+1)+'</small></span>';
-  }).join("");
-  $("practicaAvance").textContent=(p.activa?Math.min(p.idx+1,estado.melodia.length):0)+" / "+estado.melodia.length;
-  $("practicaPuntaje").textContent=p.intentos?Math.round(100*p.aciertos/p.intentos)+"% ("+p.aciertos+"/"+p.intentos+")":"—";
-}
-function mostrarEstado(id,tipo,texto){
-  var el=$(id); el.className="estado show "+tipo; el.textContent=texto;
-}
-/* ============ Micrófono en vivo ============ */
-function asegurarCtx(){
-  if(!estado.audioCtx){
-    var AC=window.AudioContext||window.webkitAudioContext;
-    estado.audioCtx=new AC();
-  }
-  if(estado.audioCtx.state==="suspended")estado.audioCtx.resume();
-  return estado.audioCtx;
-}
-/* Detección de tono por autocorrelación (una nota a la vez) */
-function detectarTono(buf,sampleRate){
-  var n=buf.length, rms=0, i;
-  for(i=0;i<n;i++)rms+=buf[i]*buf[i];
-  rms=Math.sqrt(rms/n);
-  if(rms<0.012)return{freq:0,rms:rms};
-  var minLag=Math.floor(sampleRate/1200), maxLag=Math.min(Math.floor(sampleRate/55),n-2);
-  var mejorLag=-1, mejorCorr=0;
-  var corr=new Float32Array(maxLag+1);
-  for(var lag=minLag;lag<=maxLag;lag++){
-    var suma=0, normA=0, normB=0;
-    for(i=0;i<n-lag;i++){suma+=buf[i]*buf[i+lag];normA+=buf[i]*buf[i];normB+=buf[i+lag]*buf[i+lag];}
-    var c=suma/Math.sqrt(normA*normB||1);
-    corr[lag]=c;
-    /* Tolerancia: ante correlaciones casi iguales gana el lag más corto (el fundamental,
-       no un múltiplo de su periodo, que daría octavas abajo) */
-    if(c>mejorCorr+0.005){mejorCorr=c;mejorLag=lag;}
-  }
-  if(mejorLag<0||mejorCorr<0.55)return{freq:0,rms:rms};
-  /* Si la mitad del lag correlaciona casi igual, el fundamental es esa mitad */
-  while(mejorLag/2>=minLag&&corr[Math.round(mejorLag/2)]>=mejorCorr-0.08){
-    mejorLag=Math.round(mejorLag/2); mejorCorr=corr[mejorLag];
-  }
-  var lagF=mejorLag;
-  if(mejorLag>minLag&&mejorLag<maxLag){
-    var a=corr[mejorLag-1],b=corr[mejorLag],c2=corr[mejorLag+1];
-    var den=(a-2*b+c2); if(den!==0)lagF=mejorLag+0.5*(a-c2)/den;
-  }
-  return{freq:sampleRate/lagF,rms:rms,confianza:mejorCorr};
-}
-/* Croma (energía por clase de nota) desde el espectro, para acordes */
-function cromaDesdeEspectro(mags,sampleRate,fftSize){
-  var croma=new Float64Array(12), binHz=sampleRate/fftSize;
-  for(var i=2;i<mags.length;i++){
-    var f=i*binHz; if(f<55)continue; if(f>4200)break;
-    var m=mags[i]; if(m<=0)continue;
-    var pc=((Math.round(freqAMidi(f))%12)+12)%12;
-    croma[pc]+=Math.log1p(m*40);
-  }
-  return croma;
-}
-function acordeDesdeCroma(croma){
-  var total=0,i; for(i=0;i<12;i++)total+=croma[i];
-  if(total<=0)return null;
-  var mejor=null;
-  for(var root=0;root<12;root++){
-    for(var menor=0;menor<2;menor++){
-      var tercera=(root+(menor?3:4))%12, quinta=(root+7)%12;
-      var puntos=croma[root]*1.2+croma[tercera]+croma[quinta]*0.9;
-      var resto=total-croma[root]-croma[tercera]-croma[quinta];
-      var score=puntos-resto*0.35;
-      if(!mejor||score>mejor.score)mejor={root:root,minor:!!menor,score:score};
-    }
-  }
-  return mejor;
-}
-
-var micUltimoAcorde=0;
-function bucleMic(){
-  var mic=estado.mic; if(!mic.activo)return;
-  mic.raf=requestAnimationFrame(bucleMic);
-  var an=mic.analyser, sr=estado.audioCtx.sampleRate;
-  var buf=new Float32Array(an.fftSize);
-  an.getFloatTimeDomainData(buf);
-  var res=detectarTono(buf,sr);
-  mic.nivel=Math.min(100,Math.round(res.rms*320));
-  $("barraNivel").style.width=mic.nivel+"%";
-  $("datoNivel").textContent=mic.nivel+"%";
-  if(res.freq>0){
-    var midiFloat=freqAMidi(res.freq), midi=Math.round(midiFloat);
-    mic.historial.push(midi); if(mic.historial.length>5)mic.historial.shift();
-    var ordenado=mic.historial.slice().sort(function(a,b){return a-b;});
-    mic.midi=ordenado[Math.floor(ordenado.length/2)];
-    mic.freq=res.freq;
-    mic.cents=Math.round((midiFloat-mic.midi)*100);
-    $("notaGrande").textContent=nombreNota(mic.midi);
-    $("notaSub").textContent=Math.abs(mic.cents)<=12?"✅ Afinada":(mic.cents>0?"♯ Un poco alta, baja tantito":"♭ Un poco baja, sube tantito");
-    $("datoHz").textContent=res.freq.toFixed(1)+" Hz";
-    $("datoCents").textContent=(mic.cents>0?"+":"")+mic.cents+" cents";
-    var giro=Math.max(-55,Math.min(55,mic.cents*1.1));
-    $("aguja").style.transform="translateX(-50%) rotate("+giro+"deg)";
-    $("btnGuardarNota").disabled=false;
-  }else{
-    mic.midi=null; mic.historial=[];
-    $("notaGrande").textContent="—";
-    $("notaSub").textContent=mic.nivel>4?"Escuchando… toca una nota clara":"Silencio: acerca el instrumento o sube el volumen";
-    $("datoHz").textContent="— Hz"; $("datoCents").textContent="— cents";
-    $("aguja").style.transform="translateX(-50%) rotate(0deg)";
-    $("btnGuardarNota").disabled=true;
-  }
-  /* Espectro + acorde probable (4 veces por segundo) */
-  var freqData=new Uint8Array(an.frequencyBinCount);
-  an.getByteFrequencyData(freqData);
-  dibujarEspectro(freqData,sr,an.fftSize);
-  var ahora=performance.now();
-  if(ahora-micUltimoAcorde>280&&mic.nivel>5){
-    micUltimoAcorde=ahora;
-    var mags=new Float32Array(freqData.length);
-    for(var i=0;i<freqData.length;i++)mags[i]=freqData[i]/255;
-    var ac=acordeDesdeCroma(cromaDesdeEspectro(mags,sr,an.fftSize));
-    if(ac){mic.acorde=nombreAcorde(ac);$("datoAcorde").textContent=mic.acorde;}
-  }
-  if(estado.practica.activa)revisarPractica();
-}
-function dibujarEspectro(data,sr,fftSize){
-  var cv=$("espectro"), ctx=cv.getContext("2d");
-  var W=cv.width,H=cv.height; ctx.clearRect(0,0,W,H);
-  var barras=56, binHz=sr/fftSize;
-  for(var b=0;b<barras;b++){
-    var fMin=55*Math.pow(2,b*4.6/barras), fMax=55*Math.pow(2,(b+1)*4.6/barras);
-    var i0=Math.max(1,Math.floor(fMin/binHz)), i1=Math.max(i0+1,Math.floor(fMax/binHz));
-    var max=0; for(var i=i0;i<i1&&i<data.length;i++)if(data[i]>max)max=data[i];
-    var h=(max/255)*(H-16);
-    ctx.fillStyle=b%12===0?"#fb923c":"#2dd4bf";
-    var bw=W/barras;
-    ctx.fillRect(b*bw+1.5,H-h,bw-3,h);
-  }
-}
-function activarMic(){
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
-    mostrarEstado("estadoMic","error","Este navegador no permite micrófono aquí. Abre la página en Chrome o súbela a Netlify/Vercel y pruébala ahí.");
-    return;
-  }
-  asegurarCtx();
-  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
-  .then(function(stream){
-    var mic=estado.mic;
-    mic.stream=stream; mic.activo=true;
-    var fuente=estado.audioCtx.createMediaStreamSource(stream);
-    mic.analyser=estado.audioCtx.createAnalyser();
-    mic.analyser.fftSize=2048; mic.analyser.smoothingTimeConstant=0.55;
-    fuente.connect(mic.analyser); /* NO se conecta a la bocina: sin retroalimentación */
-    $("btnMic").textContent="⏹️ Apagar micrófono";
-    $("chipMic").textContent="🎤 Micrófono activo"; $("chipMic").classList.add("on");
-    mostrarEstado("estadoMic","ok","Micrófono activo. Toca o canta una nota y mira la pantalla. Si pones Suno en la bocina, también capta esa música.");
-    bucleMic();
-  })
-  .catch(function(err){
-    mostrarEstado("estadoMic","error","No se pudo activar el micrófono ("+(err&&err.name?err.name:"sin permiso")+"). En la vista previa del chat suele estar bloqueado: abre la página en Chrome o en Netlify/Vercel y acepta el permiso de micrófono.");
-  });
-}
-function apagarMic(){
-  var mic=estado.mic;
-  mic.activo=false; cancelAnimationFrame(mic.raf);
-  if(mic.stream)mic.stream.getTracks().forEach(function(t){t.stop();});
-  mic.stream=null; mic.midi=null;
-  $("btnMic").textContent="🎤 Activar micrófono";
-  $("chipMic").textContent="🎤 Micrófono apagado"; $("chipMic").classList.remove("on");
-  $("notaGrande").textContent="—"; $("notaSub").textContent="Micrófono apagado";
-  $("barraNivel").style.width="0"; $("datoNivel").textContent="0%";
-  $("btnGuardarNota").disabled=true;
-  if(estado.practica.activa)detenerPractica("Práctica detenida: se apagó el micrófono.");
-}
-$("btnMic").addEventListener("click",function(){estado.mic.activo?apagarMic():activarMic();});
-$("btnGuardarNota").addEventListener("click",function(){
-  var mic=estado.mic; if(mic.midi==null)return;
-  var ultima=estado.melodia[estado.melodia.length-1];
-  if(estado.fuente.indexOf("micrófono")!==0){estado.melodia=[];estado.acordes=[];ultima=null;}
-  var start=ultima?ultima.start+ultima.dur:0;
-  estado.melodia.push({midi:mic.midi,start:start,dur:0.5});
-  estado.fuente="micrófono (guardada nota a nota)";
-  refrescarTodo();
-  mostrarEstado("estadoMic","ok","Nota "+nombreNota(mic.midi)+" guardada. Llevas "+estado.melodia.length+" nota(s) en tu melodía.");
-});
-/* ============ Importar y analizar audio ============ */
-$("sensibilidad").addEventListener("input",function(){$("sensValor").textContent=this.value;});
-$("btnEjemplo").addEventListener("click",function(){
-  cargarEjemplo();
-  mostrarEstado("estadoAnalisis","ok","Melodía de ejemplo en Do mayor cargada. Mírala en instrumentos (sección 3) o practícala (sección 4).");
-});
-/* Android puede invalidar el File temporal (content://) después de
-   elegirlo: al leerlo más tarde sale "file or directory could not be
-   found", sobre todo al leer trozos slice() con arrayBuffer(). Por
-   eso se lee el archivo completo de inmediato con FileReader, antes
-   de limpiar el selector, y se guarda una copia propia en memoria.
-   El reproductor y el análisis usan esa copia, nunca el temporal. */
-var copiaAudioSeq=0;
-function archivoDesdePartes(partes,nombre,tipo,fecha){
-  try{return new File(partes,nombre,{type:tipo||"",lastModified:fecha||Date.now()});}
-  catch(e){
-    var b=new Blob(partes,{type:tipo||""});
-    try{Object.defineProperty(b,"name",{value:nombre});}catch(_){b.name=nombre;}
-    return b;
-  }
-}
-function copiarAudioSeleccionado(archivo,nombre,tipo,fecha,progreso){
-  /* Lectura inmediata del archivo COMPLETO con FileReader, sin
-     slice() ni trozos con arrayBuffer(): en Android/Chrome los
-     trozos slice() de un content:// pueden lanzar "file or
-     directory could not be found" aunque la página ya esté
-     publicada en Vercel. FileReader lee el File original tal cual
-     lo entregó el selector. Si FileReader fallara, respaldo con
-     stream reader sobre el mismo archivo original. */
-  function avisar(hecho,total){
-    if(!progreso)return;
-    var pct=total?Math.min(100,Math.round(100*hecho/total)):0;
-    progreso(pct,hecho,total||archivo.size);
-  }
-  function porStream(errorPrevio){
-    if(!archivo.stream)return Promise.reject(errorPrevio||new Error("FileReader no pudo leer el archivo"));
-    var reader;
-    try{reader=archivo.stream().getReader();}
-    catch(e){return Promise.reject(errorPrevio||e);}
-    var partes=[],hecho=0;
-    function siguiente(){
-      return reader.read().then(function(r){
-        if(r.done){
-          if(archivo.size&&hecho!==archivo.size)
-            throw new Error("copia incompleta: "+hecho+" de "+archivo.size+" bytes");
-          avisar(hecho,archivo.size);
-          return archivoDesdePartes(partes,nombre,tipo,fecha);
-        }
-        if(r.value&&r.value.byteLength){partes.push(r.value);hecho+=r.value.byteLength;avisar(hecho,archivo.size);}
-        return siguiente();
-      });
-    }
-    return siguiente().catch(function(e){throw errorPrevio||e;});
-  }
-  return new Promise(function(resolve,reject){
-    var fr;
-    try{fr=new FileReader();}catch(e){porStream(e).then(resolve,reject);return;}
-    fr.onprogress=function(ev){avisar(ev.loaded,ev.total||archivo.size);};
-    fr.onload=function(){
-      var buf=fr.result;
-      if(!buf||typeof buf.byteLength!=="number"){porStream(new Error("FileReader no devolvió bytes")).then(resolve,reject);return;}
-      if(archivo.size&&buf.byteLength!==archivo.size){
-        porStream(new Error("copia incompleta: "+buf.byteLength+" de "+archivo.size+" bytes")).then(resolve,reject);return;
-      }
-      avisar(buf.byteLength,archivo.size);
-      resolve(archivoDesdePartes([buf],nombre,tipo,fecha));
-    };
-    fr.onerror=function(){porStream(fr.error||new Error("FileReader no pudo leer el archivo")).then(resolve,reject);};
-    fr.onabort=function(){porStream(new Error("lectura cancelada")).then(resolve,reject);};
-    try{fr.readAsArrayBuffer(archivo);}
-    catch(e){porStream(e).then(resolve,reject);}
-  });
-}
-$("inputAudio").addEventListener("change",function(){
-  var input=this, f=input.files&&input.files[0]; if(!f)return;
-  var seq=++copiaAudioSeq;
-  var nombre=f.name||"cancion", tamano=f.size, tipo=f.type||"", fecha=f.lastModified;
-  /* Leer el File original de inmediato, ANTES de limpiar el
-     selector, y sin hacerle slice(). */
-  input.disabled=true;
-  $("btnAnalizar").disabled=true;
-  $("btnSeparar").disabled=true; $("btnExtraerMuestras").disabled=true;
-  mostrarEstado("nombreArchivo","info",
-    "Archivo: "+nombre+" ("+(tamano/1048576).toFixed(1)+" MB). Copiándolo completo a la memoria de la página: 0%. No cierres la página…");
-  copiarAudioSeleccionado(f,nombre,tipo,fecha,function(pct,hecho,total){
-    if(seq!==copiaAudioSeq)return;
-    mostrarEstado("nombreArchivo","info",
-      "Archivo: "+nombre+" ("+(tamano/1048576).toFixed(1)+" MB). Copiándolo completo a la memoria de la página: "+pct+"% ("+(hecho/1048576).toFixed(1)+" de "+(total/1048576).toFixed(1)+" MB). No cierres la página…");
-  }).then(function(copia){
-    if(seq!==copiaAudioSeq)return;
-    if(copia.size!==tamano)throw new Error("la copia quedó incompleta ("+copia.size+" de "+tamano+" bytes)");
-    estado.archivo=copia; estado.audioBuffer=null;
-    if(estado.archivoUrl)URL.revokeObjectURL(estado.archivoUrl);
-    estado.archivoUrl=URL.createObjectURL(copia);
-    $("reproductor").src=estado.archivoUrl;
-    if($("reproductor").load)$("reproductor").load();
-    $("btnAnalizar").disabled=false;
-    $("btnSeparar").disabled=false; $("btnExtraerMuestras").disabled=false;
-    mostrarEstado("estadoSeparacion","info","Canción lista. Puedes separarla ya, o analizarla primero para también extraer sonidos reales por nota.");
-    var esWma=/\.wma$/i.test(nombre), esWav=/\.wav$/i.test(nombre);
-    mostrarEstado("nombreArchivo",esWma?"error":"info",
-      "Archivo: "+nombre+" ("+(tamano/1048576).toFixed(1)+" MB). Copia lista en la página. "+
-      (esWma?"Es WMA (Windows Media Audio): intentaré abrirlo, pero muchos navegadores no lo decodifican. Si falla, conviértelo a MP3 y vuelve a importarlo."
-       :esWav?"Tu WAV original se conserva con toda su calidad y no hay que convertirlo: el programa solo lo lee por partes y hace una copia ligera en memoria para analizar las notas. Pulsa «Analizar canción»."
-            :"Pulsa «Analizar canción» para sacar las notas, o reprodúcelo aquí mismo."));
-  }).catch(function(err){
-    if(seq!==copiaAudioSeq)return;
-    if(estado.archivo){$("btnAnalizar").disabled=false;
-      $("btnSeparar").disabled=false; $("btnExtraerMuestras").disabled=false;}
-    mostrarEstado("nombreArchivo","error",
-      "No pude copiar ese audio a la página"+(err&&err.message?" ("+err.message+")":"")+". Vuelve a elegirlo; si sigue fallando, cópialo primero a la carpeta Descargas y elígelo desde ahí.");
-  }).then(function(){
-    /* Limpiar el selector solo después de copiar, para poder elegir
-       el mismo archivo otra vez sin perder la copia guardada. */
-    if(seq===copiaAudioSeq){input.value=""; input.disabled=false;}
-  });
-});
-
-/* FFT iterativa (radix-2) */
-function fft(re,im){
-  var n=re.length,j=0,i,bit,len,ang,wr,wi,tr,ti,ur,ui,vr,vi;
-  for(i=1;i<n;i++){
-    bit=n>>1; for(;j&bit;bit>>=1)j^=bit; j^=bit;
-    if(i<j){tr=re[i];re[i]=re[j];re[j]=tr;ti=im[i];im[i]=im[j];im[j]=ti;}
-  }
-  for(len=2;len<=n;len<<=1){
-    ang=-2*Math.PI/len; wr=Math.cos(ang); wi=Math.sin(ang);
-    for(i=0;i<n;i+=len){
-      ur=1;ui=0;
-      for(j=0;j<len/2;j++){
-        vr=re[i+j+len/2]*ur-im[i+j+len/2]*ui;
-        vi=re[i+j+len/2]*ui+im[i+j+len/2]*ur;
-        re[i+j+len/2]=re[i+j]-vr; im[i+j+len/2]=im[i+j]-vi;
-        re[i+j]+=vr; im[i+j]+=vi;
-        tr=ur*wr-ui*wi; ui=ur*wi+ui*wr; ur=tr;
-      }
-    }
-  }
-}
-
-
-/* WAV grande: lectura por trozos, mezcla mono y bajada a 22050 Hz.
-   No se carga el archivo completo en memoria (un WAV de 35 MB
-   decodificado a 44.1 kHz estéreo puede tumbar el teléfono). */
-function leerTrozo(blob){
-  return new Promise(function(resolve,reject){
-    var fr=new FileReader();
-    fr.onload=function(){resolve(fr.result);};
-    fr.onerror=function(){reject(fr.error||new Error("No se pudo leer un trozo del archivo"));};
-    fr.readAsArrayBuffer(blob);
-  });
-}
-function textoAscii(v,off,n){var t="";for(var i=0;i<n;i++)t+=String.fromCharCode(v.getUint8(off+i));return t;}
-function decodificarWavPorTrozos(f,progreso){
-  var SR_DESTINO=22050;
-  function avisar(pct,msg){if(progreso)progreso(Math.max(0,Math.min(100,Math.round(pct))),msg);}
-  return leerTrozo(f.slice(0,Math.min(12,f.size))).then(function(cab){
-    var v=new DataView(cab);
-    if(cab.byteLength<12||(textoAscii(v,0,4)!=="RIFF"&&textoAscii(v,0,4)!=="RF64")||textoAscii(v,8,4)!=="WAVE")
-      throw new Error("no-es-wav");
-    var fmt=null,dataOff=-1,dataLen=0,ds64DataLen=0,off=12;
-    function escanear(){
-      if(off+8>f.size||(fmt&&dataOff>=0))return Promise.resolve();
-      return leerTrozo(f.slice(off,off+8)).then(function(h){
-        var hv=new DataView(h), id=textoAscii(hv,0,4), tam=hv.getUint32(4,true);
-        var ini=off+8, salto=tam+(tam%2);
-        avisar(Math.min(3,100*off/f.size),"Leyendo la cabecera WAV…");
-        if(id==="fmt "){
-          return leerTrozo(f.slice(ini,Math.min(f.size,ini+Math.min(tam,64)))).then(function(fb){
-            var fv=new DataView(fb);
-            fmt={formato:fv.getUint16(0,true),canales:fv.getUint16(2,true),
-                 sr:fv.getUint32(4,true),blockAlign:fv.getUint16(12,true),
-                 bits:fv.getUint16(14,true)};
-            if(fmt.formato===65534&&fb.byteLength>=26)fmt.formato=fv.getUint16(24,true); /* WAVE_FORMAT_EXTENSIBLE */
-            off=ini+salto; return escanear();
-          });
-        }
-        if(id==="ds64"&&tam>=28){
-          return leerTrozo(f.slice(ini,ini+28)).then(function(db){
-            var dv=new DataView(db);
-            ds64DataLen=dv.getUint32(8,true)+dv.getUint32(12,true)*4294967296;
-            off=ini+salto; return escanear();
-          });
-        }
-        if(id==="data"){dataOff=ini;dataLen=(tam===4294967295&&ds64DataLen)?ds64DataLen:tam;}
-        off=ini+salto; return escanear();
-      });
-    }
-    return escanear().then(function(){
-      if(!fmt||dataOff<0)throw new Error("WAV sin datos de audio reconocibles");
-      if(fmt.formato!==1&&fmt.formato!==3)
-        throw new Error("WAV comprimido (formato "+fmt.formato+"): conviértelo a MP3 o a WAV PCM sin comprimir");
-      if(!fmt.canales||!fmt.sr||!fmt.bits)throw new Error("Cabecera WAV incompleta");
-      var bytesMuestra=Math.ceil(fmt.bits/8);
-      var stride=fmt.blockAlign>=fmt.canales*bytesMuestra?fmt.blockAlign:fmt.canales*bytesMuestra;
-      var disponible=Math.max(0,Math.min(dataLen,f.size-dataOff));
-      var frames=Math.floor(disponible/stride);
-      if(frames<fmt.sr*0.2)throw new Error("El WAV trae muy poco audio");
-      var srSalida=Math.min(SR_DESTINO,fmt.sr), razon=fmt.sr/srSalida;
-      var totalSalida=Math.max(1,Math.floor(frames/razon));
-      var mono=new Float32Array(totalSalida);
-      var TROZO=1048576-(1048576%stride); /* ~1 MB alineado a tramas */
-      var pos=dataOff, fin=dataOff+frames*stride, frame=0;
-      var salidaIdx=0,suma=0,cuenta=0;
-      function valor(dv,o){
-        if(fmt.formato===3)return fmt.bits===64?dv.getFloat64(o,true):dv.getFloat32(o,true);
-        if(fmt.bits===8)return (dv.getUint8(o)-128)/128;
-        if(fmt.bits===16)return dv.getInt16(o,true)/32768;
-        if(fmt.bits===24){var x=dv.getUint8(o)|(dv.getUint8(o+1)<<8)|(dv.getUint8(o+2)<<16);if(x&8388608)x-=16777216;return x/8388608;}
-        if(fmt.bits===32)return dv.getInt32(o,true)/2147483648;
-        throw new Error("WAV de "+fmt.bits+" bits no soportado: usa 16 o 24 bits");
-      }
-      function procesar(){
-        if(pos>=fin){
-          if(cuenta&&salidaIdx<totalSalida)mono[salidaIdx]=suma/cuenta;
-          avisar(100,"Audio listo");
-          return Promise.resolve({
-            sampleRate:srSalida,numberOfChannels:1,length:totalSalida,
-            duration:totalSalida/srSalida,esWavPorTrozos:true,
-            wavInfo:{archivo:f,formato:fmt.formato,canales:fmt.canales,sr:fmt.sr,
-                     bits:fmt.bits,stride:stride,bytesMuestra:bytesMuestra,dataOff:dataOff},
-            getChannelData:function(){return mono;}
-          });
-        }
-        var hasta=Math.min(fin,pos+TROZO);
-        return leerTrozo(f.slice(pos,hasta)).then(function(buf){
-          var dv=new DataView(buf), n=Math.floor(buf.byteLength/stride);
-          for(var i=0;i<n;i++,frame++){
-            var base=i*stride, mezcla=0;
-            for(var c=0;c<fmt.canales;c++)mezcla+=valor(dv,base+c*bytesMuestra);
-            mezcla/=fmt.canales;
-            var destino=Math.floor(frame/razon);
-            if(destino!==salidaIdx){
-              if(salidaIdx<totalSalida)mono[salidaIdx]=cuenta?suma/cuenta:mezcla;
-              salidaIdx=destino;suma=0;cuenta=0;
-            }
-            suma+=mezcla;cuenta++;
-          }
-          pos=hasta;
-          avisar(3+95*(pos-dataOff)/Math.max(1,fin-dataOff),
-                 "Leyendo WAV por partes ("+(f.size/1048576).toFixed(1)+" MB)…");
-          return new Promise(function(r){setTimeout(r,0);}).then(procesar);
-        });
-      }
-      return procesar();
-    });
-  });
-}
-function decodificarArchivo(f,progreso){
-  var pareceWav=/\.wav$/i.test(f.name||"")||/wav/i.test(f.type||"");
-  function clasico(){
-    if(progreso)progreso(10,"Leyendo el audio…");
-    return leerTrozo(f).then(function(buf){
-      return estado.audioCtx.decodeAudioData(buf);
-    });
-  }
-  if(!pareceWav&&f.size<20*1048576)return clasico();
-  return decodificarWavPorTrozos(f,progreso).catch(function(err){
-    if(err&&(/no-es-wav/.test(err.message)||/comprimido/.test(err.message)))return clasico();
-    throw err;
-  });
-}
-
-$("btnAnalizar").addEventListener("click",function(){
-  var f=estado.archivo; if(!f)return;
-  var btn=this; btn.disabled=true; btn.textContent="⏳ Leyendo el audio…";
-  asegurarCtx();
-  var ultimoPct=-1;
-  decodificarArchivo(f,function(pct,msg){
-    btn.textContent="⏳ "+msg+" "+pct+"%";
-    if(pct>=ultimoPct+10||pct===100){ultimoPct=pct;
-      mostrarEstado("estadoAnalisis","info",msg+" "+pct+"%. No cierres la página.");}
-  }).then(function(audio){
-    estado.audioBuffer=audio;
-    $("btnSeparar").disabled=false; $("btnExtraerMuestras").disabled=false;
-    return analizarAudio(audio,btn);
-  }).then(function(){
-    btn.disabled=false; btn.textContent="🔍 Analizar canción y darme las notas";
-  }).catch(function(err){
-    btn.disabled=false; btn.textContent="🔍 Analizar canción y darme las notas";
-    var esWma=/\.wma$/i.test(f.name);
-    mostrarEstado("estadoAnalisis","error",
-      esWma?"Tu navegador no pudo decodificar este WMA (Windows Media Audio). Conviértelo a MP3 y vuelve a importarlo: el MP3 sí se analiza aquí."
-           :"No pude decodificar este audio"+(err&&err.message&&err.message!=="no-es-wav"?" ("+err.message+")":"")+". Prueba con MP3, WAV PCM, WEBM, OGG o M4A. Si es WMA, conviértelo primero a MP3.");
-  });
-});
-
-function analizarAudio(audio,btn){
-  return new Promise(function(resolve){
-    var sr=audio.sampleRate, canales=audio.numberOfChannels, total=audio.length;
-    var mono=new Float32Array(total);
-    for(var c=0;c<canales;c++){
-      var datos=audio.getChannelData(c);
-      for(var i=0;i<total;i++)mono[i]+=datos[i]/canales;
-    }
-    var FFT=sr<=24000?2048:4096, HOP=FFT/2, frames=Math.max(1,Math.floor((total-FFT)/HOP));
-    var sens=parseInt($("sensibilidad").value,10);
-    var umbralRms=0.042-sens*0.0032; /* sens 1→0.039, 10→0.010 */
-    var ventana=new Float32Array(FFT);
-    for(var w=0;w<FFT;w++)ventana[w]=0.5-0.5*Math.cos(2*Math.PI*w/(FFT-1));
-    var notasFrame=new Int16Array(frames).fill(-1);
-    var cromaFrame=[]; var flujo=new Float32Array(frames);
-    var magPrev=null, binHz=sr/FFT;
-    var f=0;
-    function procesarBloque(){
-      var fin=Math.min(frames,f+160);
-      for(;f<fin;f++){
-        var base=f*HOP, re=new Float64Array(FFT), im=new Float64Array(FFT), rms=0;
-        for(var i=0;i<FFT;i++){var v=mono[base+i]||0; rms+=v*v; re[i]=v*ventana[i];}
-        rms=Math.sqrt(rms/FFT);
-        fft(re,im);
-        var mags=new Float32Array(FFT/2);
-        for(var b=0;b<FFT/2;b++)mags[b]=Math.sqrt(re[b]*re[b]+im[b]*im[b])/FFT;
-        /* Flujo espectral para el tempo */
-        if(magPrev){
-          var fl=0, maxBin=Math.min(mags.length,Math.floor(8000/binHz));
-          for(var b2=2;b2<maxBin;b2+=3){var d=mags[b2]-magPrev[b2]; if(d>0)fl+=d;}
-          flujo[f]=fl;
-        }
-        magPrev=mags;
-        cromaFrame.push(rms>umbralRms*0.6?cromaDesdeEspectro(mags,sr,FFT):new Float64Array(12));
-        if(rms<umbralRms)continue;
-        /* Nota principal: candidata con armónicos */
-        var mejorMidi=-1, mejorScore=0, sumaMag=0, cuenta=0;
-        var binMin=Math.floor(60/binHz), binMax=Math.ceil(2200/binHz);
-        for(var b3=binMin;b3<binMax;b3++){sumaMag+=mags[b3];cuenta++;}
-        var prom=sumaMag/Math.max(1,cuenta);
-        for(var m=36;m<=96;m++){
-          var fr=midiAFreq(m), score=0;
-          var pesos=[1,0.6,0.4,0.25];
-          for(var h=1;h<=4;h++){
-            var bin=Math.round(fr*h/binHz);
-            if(bin<mags.length)score+=pesos[h-1]*Math.max(mags[bin-1]||0,mags[bin],mags[bin+1]||0);
-          }
-          if(score>mejorScore){mejorScore=score;mejorMidi=m;}
-        }
-        if(mejorMidi>0&&mejorScore>prom*6)notasFrame[f]=mejorMidi;
-      }
-      btn.textContent="⏳ Analizando… "+Math.round(100*f/frames)+"%";
-      if(f<frames){setTimeout(procesarBloque,0);return;}
-      terminarAnalisis();
-    }
-    function terminarAnalisis(){
-      var segPorFrame=HOP/sr;
-      /* Filtro de mediana (5 tramas) */
-      var filtradas=new Int16Array(frames);
-      for(var i=0;i<frames;i++){
-        var vals=[];
-        for(var k=-2;k<=2;k++){var idx=i+k; if(idx>=0&&idx<frames&&notasFrame[idx]>0)vals.push(notasFrame[idx]);}
-        if(vals.length>=3){vals.sort(function(a,b){return a-b;});filtradas[i]=vals[Math.floor(vals.length/2)];}
-        else filtradas[i]=-1;
-      }
-      /* Segmentar en notas */
-      var melodia=[], actual=-1, inicio=0;
-      function cerrar(finFrame){
-        if(actual<0)return;
-        var dur=(finFrame-inicio)*segPorFrame;
-        if(dur>=0.11)melodia.push({midi:actual,start:inicio*segPorFrame,dur:dur});
-      }
-      for(var i2=0;i2<frames;i2++){
-        if(filtradas[i2]!==actual){cerrar(i2);actual=filtradas[i2];inicio=i2;}
-      }
-      cerrar(frames);
-      /* Unir misma nota separada por hueco corto */
-      var unida=[];
-      melodia.forEach(function(n){
-        var u=unida[unida.length-1];
-        if(u&&u.midi===n.midi&&n.start-(u.start+u.dur)<0.1)u.dur=n.start+n.dur-u.start;
-        else unida.push({midi:n.midi,start:n.start,dur:n.dur});
-      });
-      /* Acordes cada 0.5 s */
-      var acordes=[], framesPorMedio=Math.max(1,Math.round(0.5/segPorFrame));
-      for(var s=0;s<frames;s+=framesPorMedio){
-        var croma=new Float64Array(12), energia=0;
-        for(var j=s;j<Math.min(frames,s+framesPorMedio);j++)
-          for(var pc=0;pc<12;pc++){croma[pc]+=cromaFrame[j][pc];energia+=cromaFrame[j][pc];}
-        if(energia<0.5)continue;
-        var ac=acordeDesdeCroma(croma);
-        if(ac)acordes.push({root:ac.root,minor:ac.minor,start:s*segPorFrame});
-      }
-      /* Tonalidad probable (perfiles mayor/menor) */
-      var cromaTotal=new Float64Array(12);
-      cromaFrame.forEach(function(cf){for(var pc2=0;pc2<12;pc2++)cromaTotal[pc2]+=cf[pc2];});
-      var perfilMayor=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88];
-      var perfilMenor=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
-      var mejorKey={root:0,minor:false,score:-1e9};
-      for(var root=0;root<12;root++)for(var menor=0;menor<2;menor++){
-        var perfil=menor?perfilMenor:perfilMayor, score=0;
-        for(var pc3=0;pc3<12;pc3++)score+=cromaTotal[(root+pc3)%12]*perfil[pc3];
-        if(score>mejorKey.score)mejorKey={root:root,minor:!!menor,score:score};
-      }
-      /* Tempo por autocorrelación del flujo de onsets */
-      var bpm=estimarBpm(flujo,segPorFrame);
-      estado.melodia=unida.slice(0,600);
-      estado.acordes=acordes;
-      estado.bpm=bpm;
-      estado.tonalidad=NOMBRES[mejorKey.root]+(mejorKey.minor?" menor":" mayor");
-      estado.fuente="canción importada";
-      refrescarTodo();
-      if(estado.melodia.length){
-        mostrarEstado("estadoAnalisis","ok","✅ Análisis listo: "+estado.melodia.length+" notas, tempo aprox. "+bpm+" BPM, tonalidad probable "+estado.tonalidad+". Mira tu instrumento en la sección 3 y practica en la 4. Recuerda: es la melodía principal estimada.");
-      }else{
-        mostrarEstado("estadoAnalisis","error","No detecté notas claras. Sube la sensibilidad y vuelve a analizar, o prueba con un tramo donde se oiga más la melodía.");
-      }
-      resolve();
-    }
-    procesarBloque();
-  });
-}
-function estimarBpm(flujo,segPorFrame){
-  var n=flujo.length; if(n<40)return 92;
-  var media=0,i; for(i=0;i<n;i++)media+=flujo[i]; media/=n;
-  var lagMin=Math.max(2,Math.floor(60/180/segPorFrame));
-  var lagMax=Math.min(n-1,Math.ceil(60/40/segPorFrame));
-  var mejorLag=0,mejor=-1;
-  for(var lag=lagMin;lag<=lagMax;lag++){
-    var suma=0;
-    for(i=0;i+lag<n;i++)suma+=(flujo[i]-media)*(flujo[i+lag]-media);
-    suma/=(n-lag);
-    if(suma>mejor){mejor=suma;mejorLag=lag;}
-  }
-  if(!mejorLag)return 92;
-  var bpm=60/(mejorLag*segPorFrame);
-  while(bpm<70)bpm*=2;
-  while(bpm>150)bpm/=2;
-  return Math.round(bpm);
-}
-/* ============ Instrumentos ============ */
-var FORMAS_ACORDE={
-  "0-0":"x32010","1-0":"x46664","2-0":"xx0232","3-0":"x68886","4-0":"022100","5-0":"133211",
-  "6-0":"244322","7-0":"320003","8-0":"466544","9-0":"x02220","10-0":"x13331","11-0":"x24442",
-  "0-1":"x35543","1-1":"x46654","2-1":"xx0231","3-1":"x68876","4-1":"022000","5-1":"133111",
-  "6-1":"244222","7-1":"355333","8-1":"466444","9-1":"x02210","10-1":"x13321","11-1":"x24432"
-};
-function desplazamientoOctava(notas,centro){
-  if(!centro||!notas.length)return 0;
-  var ordenadas=notas.map(function(n){return n.midi;}).sort(function(a,b){return a-b;});
-  var mediana=ordenadas[Math.floor(ordenadas.length/2)];
-  return Math.round((centro-mediana)/12)*12;
-}
-function posicionesTab(cuerdas,maxTraste,centro,limite){
-  var notas=estado.melodia.slice(0,limite||96);
-  var desp=desplazamientoOctava(notas,centro);
-  var posiciones=[], trastePrev=0;
-  notas.forEach(function(n){
-    var midi=n.midi+desp, mejor=null;
-    cuerdas.forEach(function(abierta,idx){
-      var traste=midi-abierta;
-      if(traste<0||traste>maxTraste)return;
-      var costo=Math.abs(traste-trastePrev)+traste*0.35+(traste===0?-1.5:0);
-      if(!mejor||costo<mejor.costo)mejor={cuerda:idx,traste:traste,costo:costo,midi:midi};
-    });
-    if(mejor)trastePrev=mejor.traste;
-    posiciones.push(mejor);
-  });
-  return{notas:notas,posiciones:posiciones,desplazamiento:desp};
-}
-function tablatura(cuerdas,etiquetas,maxTraste,centro){
-  /* cuerdas: midi al aire de arriba (aguda) a abajo (grave) como se dibuja la tab */
-  var datos=posicionesTab(cuerdas,maxTraste,centro,96);
-  var notas=datos.notas, posiciones=datos.posiciones;
-  if(!notas.length)return '<p class="nota-pie">Sin melodía cargada todavía.</p>';
-  var html="", porSistema=8;
-  for(var s=0;s<notas.length;s+=porSistema){
-    var grupo=posiciones.slice(s,s+porSistema);
-    html+='<pre class="tab">';
-    cuerdas.forEach(function(abierta,idx){
-      var linea=etiquetas[idx]+"|";
-      grupo.forEach(function(p){
-        if(p&&p.cuerda===idx){
-          var t=String(p.traste);
-          linea+="--"+t+(t.length<2?"-":"");
-        }else linea+="----";
-      });
-      html+=esc(linea)+"|\n";
-    });
-    html+="</pre>";
-  }
-  var fuera=posiciones.filter(function(p){return !p;}).length;
-  if(datos.desplazamiento)html+='<p class="nota-pie">Melodía llevada '+(datos.desplazamiento<0?Math.abs(datos.desplazamiento/12)+' octava(s) abajo':(datos.desplazamiento/12)+' octava(s) arriba')+' para que quepa en este instrumento.</p>';
-  if(fuera)html+='<p class="nota-pie">'+fuera+' nota(s) quedan fuera del rango cómodo de este instrumento: tócalas una octava arriba o abajo.</p>';
-  return html;
-}
-function listaNotasTexto(){
-  return '<div class="timeline">'+estado.melodia.slice(0,200).map(function(n){
-    return '<span class="nchip">'+nombreNota(n.midi)+'<small>'+fmtTiempo(n.start)+'</small></span>';
-  }).join("")+'</div>';
-}
-
-function acordesUnicos(){
-  var unicos={},lista=[];
-  estado.acordes.forEach(function(a){
-    var k=a.root+"-"+(a.minor?1:0);
-    if(!unicos[k]){unicos[k]=1;lista.push(a);}
-  });
-  return lista.slice(0,8);
-}
-function tarjetasAcordes(fnForma,leyenda){
-  var lista=acordesUnicos();
-  if(!lista.length)return "";
-  return '<h2 style="font-size:17px;margin-top:14px">Acordes para acompañar</h2><div class="acordes-grid">'+
-    lista.map(function(a){
-      var r=fnForma(a);
-      return '<div class="acorde-card"><b>'+nombreAcorde(a)+'</b><div class="forma">'+esc(r.forma)+'</div><small>'+esc(r.nota||leyenda||"")+'</small></div>';
-    }).join("")+'</div>';
-}
-function bajeoHtml(centro){
-  if(!estado.acordes.length)return "";
-  var filas="",vistos=0;
-  estado.acordes.forEach(function(a,i){
-    if(i&&estado.acordes[i-1].root===a.root&&estado.acordes[i-1].minor===a.minor)return;
-    if(vistos++>=24)return;
-    var bajo=a.root+36;
-    while(bajo<centro-6)bajo+=12;
-    while(bajo>centro+5)bajo-=12;
-    filas+='<tr><td>'+fmtTiempo(a.start)+'</td><td><b>'+nombreAcorde(a)+'</b></td><td><b>'+nombreNota(bajo)+'</b></td><td>'+nombreNota(bajo+7)+'</td><td>'+nombreNota(bajo+12)+'</td></tr>';
-  });
-  return '<h2 style="font-size:17px;margin-top:14px">🎵 Bajeo sugerido (fundamental – quinta – octava)</h2>'+
-    '<p class="nota-pie">Marca la fundamental en el tiempo fuerte, alterna con la quinta y remata con la octava al cambiar de acorde. En polca/ranchera: bajo en 1 y 3, quinta en el otro golpe.</p>'+
-    '<table><tr><th>Tiempo</th><th>Acorde</th><th>Bajo</th><th>Quinta</th><th>Octava</th></tr>'+filas+'</table>';
-}
-function acordeonPosicion(midi){
-  var hileras=[{nombre:"Sol (GCF exterior)",root:7},{nombre:"Do (GCF media)",root:0},{nombre:"Fa (GCF interior)",root:5}];
-  var cerrar=[7,0,4,7,0,4,7,0,4], abrir=[11,2,5,9,11,2,5,9,11];
-  var mejor=null;
-  hileras.forEach(function(h,hi){
-    for(var b=0;b<9;b++){
-      [["Cerrar fuelle",cerrar[b]],["Abrir fuelle",abrir[b]]].forEach(function(dir){
-        if(((h.root+dir[1])%12)!==((midi%12)+12)%12)return;
-        var boton=b+2, costo=Math.abs(boton-6)+(hi===1?0:1.5);
-        if(!mejor||costo<mejor.costo)mejor={hilera:h.nombre,boton:boton,fuelle:dir[0],costo:costo};
-      });
-    }
-  });
-  return mejor;
-}
-function acordeonHtml(){
-  var unicas={},filas="";
-  estado.melodia.forEach(function(n){
-    if(unicas[n.midi])return; unicas[n.midi]=1;
-    var pos=acordeonPosicion(n.midi);
-    filas+='<tr><td><b>'+nombreNota(n.midi)+'</b></td><td>'+(pos?pos.hilera:"No está en GCF")+'</td><td>'+(pos?"Botón "+pos.boton:"—")+'</td><td>'+(pos?pos.fuelle:"Usa otro tono de acordeón")+'</td></tr>';
-  });
-  var acordes=tarjetasAcordes(function(a){
-    var notas=NOMBRES[a.root]+" · "+NOMBRES[(a.root+(a.minor?3:4))%12]+" · "+NOMBRES[(a.root+7)%12];
-    var hilera={7:"Hilera Sol, cerrar",0:"Hilera Do, cerrar",5:"Hilera Fa, cerrar"}[a.root];
-    return{forma:notas,nota:(!a.minor&&hilera)?hilera+" · bajo "+NOMBRES[a.root]:"Bajo "+NOMBRES[a.root]+" + acorde "+(a.minor?"menor":"mayor")+" mano izquierda"};
-  });
-  return '<h2 style="font-size:17px">🪗 Acordeón de botones en Sol (GCF: Sol–Do–Fa)</h2>'+
-    '<p class="nota-pie">Cada botón da una nota al <b>cerrar</b> el fuelle y otra al <b>abrir</b>. Botones contados desde arriba (cerca de la barbilla). Si tu acordeón es de otro tono (Fa, La o Mi), las posiciones son las mismas pero suena en otro tono.</p>'+
-    '<table><tr><th>Nota</th><th>Hilera</th><th>Botón</th><th>Fuelle</th></tr>'+filas+'</table>'+acordes+listaNotasTexto();
-}
-function requintoSecuenciaHtml(){
-  var cuerdas=[69,64,60,55,50,45], etiquetas=["La","Mi","Do","So","Re","La"];
-  var datos=posicionesTab(cuerdas,17,64,200);
-  var filas=datos.notas.map(function(n,i){
-    var pos=datos.posiciones[i];
-    return '<tr data-req-idx="'+i+'"><td>'+(i+1)+'</td><td><b>'+nombreNota(pos?pos.midi:n.midi+datos.desplazamiento)+'</b></td><td>'+(pos?etiquetas[pos.cuerda]+" ("+(pos.cuerda+1)+"ª)":"—")+'</td><td>'+(pos?pos.traste:"fuera de rango")+'</td><td>'+fmtTiempo(n.start)+'</td><td>'+n.dur.toFixed(2)+' s</td></tr>';
-  }).join("");
-  return '<h2 style="font-size:17px">🎸 Requinto acústico: solo nota por nota</h2>'+
-    '<p class="nota-pie">Afinación una cuarta arriba de la guitarra: La–Re–Sol–Do–Mi–La. En la tablatura van de arriba a abajo: La (1ª), Mi, Do, Sol, Re, La (6ª). Sigue la secuencia en orden: nota, cuerda, traste y tiempo.</p>'+
-    '<div class="btnrow"><button class="btn primary" id="btnRequintoLento">🐢 Escuchar solo lento</button><button class="btn teal" id="btnRequintoPractica">🎯 Practicar nota por nota</button></div>'+
-    '<table><tr><th>#</th><th>Nota</th><th>Cuerda</th><th>Traste</th><th>Entra en</th><th>Dura</th></tr>'+filas+'</table>'+
-    tablatura(cuerdas,etiquetas,17,64)+
-    tarjetasAcordes(function(a){
-      var formaRoot=((a.root-5)%12+12)%12;
-      return{forma:FORMAS_ACORDE[formaRoot+"-"+(a.minor?1:0)]||"—",
-        nota:"Pisas la forma de "+NOMBRES[formaRoot]+(a.minor?" menor":" mayor")+" y suena "+nombreAcorde(a)+" · Mi La Re Sol Si Mi en guitarra"};
-    });
-}
-function pintarInstrumento(){
-  var panel=$("instPanel"), inst=estado.instrumento;
-  document.querySelectorAll("#instGrid .inst-btn").forEach(function(b){
-    b.classList.toggle("sel",b.dataset.inst===inst);
-  });
-  if(!estado.melodia.length){panel.innerHTML='<p class="nota-pie">Carga una melodía (importa un audio, guarda notas con el micrófono o usa el ejemplo) y aquí aparece cómo tocarla.</p>';return;}
-  if(inst==="guitarra"){
-    var unicos={}, lista=[];
-    estado.acordes.forEach(function(a){
-      var k=a.root+"-"+(a.minor?1:0);
-      if(!unicos[k]){unicos[k]=1;lista.push(a);}
-    });
-    var acordesHtml=lista.slice(0,8).map(function(a){
-      var forma=FORMAS_ACORDE[a.root+"-"+(a.minor?1:0)]||"—";
-      return '<div class="acorde-card"><b>'+nombreAcorde(a)+'</b><div class="forma">'+forma+'</div><small>Mi La Re Sol Si Mi<br>x = no suena · 0 = al aire</small></div>';
-    }).join("");
-    panel.innerHTML='<h2 style="font-size:17px">Tablatura de la melodía</h2>'+
-      '<p class="nota-pie">Cuerdas de arriba a abajo: Mi (1ª, aguda), Si, Sol, Re, La, Mi (6ª, grave). El número es el traste.</p>'+
-      tablatura([64,59,55,50,45,40],["Mi","Si","So","Re","La","Mi"],15)+
-      (acordesHtml?'<h2 style="font-size:17px;margin-top:14px">Formas de los acordes para acompañar</h2><div class="acordes-grid">'+acordesHtml+'</div>':"");
-  }
-  else if(inst==="piano"){
-    var marcadas={};
-    estado.melodia.forEach(function(n){marcadas[n.midi]=1;});
-    var blancasHtml="", negrasHtml="", blancasPrevias=0;
-    var esNegra=[1,3,6,8,10];
-    for(var m=60;m<=83;m++){
-      var pc=m%12;
-      if(esNegra.indexOf(pc)>=0){
-        var left=(blancasPrevias/14)*100;
-        negrasHtml+='<div class="negra'+(marcadas[m]?" marcada":"")+'" data-tecla="'+m+'" style="left:calc('+left+'% - 1.9%);width:3.8%"></div>';
-      }else{
-        blancasHtml+='<div class="blanca'+(marcadas[m]?" marcada":"")+'" data-tecla="'+m+'"><span>'+(pc===0?nombreNota(m):nombreCorto(m))+'</span></div>';
-        blancasPrevias++;
-      }
-    }
-    panel.innerHTML='<h2 style="font-size:17px">Teclas de la melodía (Do4 a Si5)</h2>'+
-      '<p class="nota-pie">Las teclas en naranja son las notas que usa la melodía. Al escuchar la guía, la tecla que suena se pinta verde.</p>'+
-      '<div class="piano"><div class="blancas">'+blancasHtml+'</div>'+negrasHtml+'</div>'+listaNotasTexto();
-  }
-  else if(inst==="bateria"){
-    var filas=[
-      {nombre:"Platillo",pasos:[0,2,4,6,8,10,12,14]},
-      {nombre:"Tarola",pasos:[4,12]},
-      {nombre:"Bombo",pasos:[0,8,10]}
-    ];
-    var nums='<div class="nums"><span></span>'+Array.from({length:16},function(_,i){
-      return '<span>'+(i%4===0?(i/4+1):"·")+'</span>';}).join("")+'</div>';
-    var filasHtml=filas.map(function(fila){
-      var celdas="";
-      for(var i=0;i<16;i++){
-        var on=fila.pasos.indexOf(i)>=0;
-        celdas+='<div class="paso'+(on?" on":"")+(i%4===0?" beat":"")+'"></div>';
-      }
-      return '<div class="fila"><b>'+fila.nombre+'</b>'+celdas+'</div>';
-    }).join("");
-    panel.innerHTML='<h2 style="font-size:17px">Patrón base 4/4 a '+estado.bpm+' BPM</h2>'+
-      '<p class="nota-pie">16 pasos = un compás. Platillo (hi-hat) en corcheas, tarola en los tiempos 2 y 4, bombo marcando el 1 y el 3 con un golpe extra. Repítelo siguiendo el tempo de la canción.</p>'+
-      '<div class="bateria">'+nums+filasHtml+'</div>'+
-      '<div class="btnrow"><button class="btn teal" id="btnPatron">🥁 Escuchar el patrón (2 compases)</button></div>';
-    var bp=$("btnPatron"); if(bp)bp.addEventListener("click",tocarPatronBateria);
-  }
-  else if(inst==="bajosexto"){
-    panel.innerHTML='<h2 style="font-size:17px">Tablatura bajo sexto / docerola</h2>'+
-      '<p class="nota-pie">Afinación de los pares (de grave a aguda): Mi – La – Re – Sol – Do – Fa. En la tablatura van de arriba a abajo: Fa, Do, Sol, Re, La, Mi. El número es el traste; toca el par completo.</p>'+
-      tablatura([65,60,55,50,45,40],["Fa","Do","So","Re","La","Mi"],15)+
-      '<p class="nota-pie">Para acompañar, usa los acordes de la sección de acordes marcando el bajo en el tiempo 1 y el rasgueo en los demás tiempos.</p>';
-  }
-  else if(inst==="violin"){
-    panel.innerHTML='<h2 style="font-size:17px">Tablatura de violín</h2>'+
-      '<p class="nota-pie">Cuerdas al aire: Sol – Re – La – Mi. En la tablatura van de arriba a abajo: Mi, La, Re, Sol. El número es el semitono desde la cuerda al aire (posición de dedo aproximada).</p>'+
-      tablatura([76,69,62,55],["Mi","La","Re","So"],12);
-  }
-  else if(inst==="trompeta"){
-    var unicas={}, filasT="";
-    estado.melodia.forEach(function(n){
-      if(unicas[n.midi])return; unicas[n.midi]=1;
-      filasT+='<tr><td><b>'+nombreNota(n.midi)+'</b></td><td><b>'+nombreNota(n.midi+2)+'</b></td></tr>';
-    });
-    panel.innerHTML='<h2 style="font-size:17px">Trompeta en Si bemol</h2>'+
-      '<p class="nota-pie">La trompeta suena <b>un tono abajo</b> de lo que lees. Para que suene la nota de la canción, toca la nota escrita de la derecha (un tono arriba).</p>'+
-      '<table><tr><th>Suena (canción)</th><th>Toca / lee esta</th></tr>'+filasT+'</table>'+listaNotasTexto();
-  }
-
-  else if(inst==="guitarron"){
-    panel.innerHTML='<h2 style="font-size:17px">🎻 Guitarrón mexicano (bajeo de mariachi)</h2>'+
-      '<p class="nota-pie">Afinación La1–Re2–Sol2–Do3–Mi3–La2 (la 1ª cuerda baja a La2, es reentrante). Sin trastes: el número es el semitono/posición desde la cuerda al aire. Toca cada bajo <b>en octavas</b>: cuerda grave y su octava juntas.</p>'+
-      tablatura([45,52,48,43,38,33],["La","Mi","Do","So","Re","La"],12,42)+bajeoHtml(40);
-  }
-  else if(inst==="tololoche"){
-    panel.innerHTML='<h2 style="font-size:17px">🎻 Tololoche (bajeo norteño)</h2>'+
-      '<p class="nota-pie">Afinación tradicional La1–Re2–Sol2–Do3. Sin trastes: el número es el semitono/posición. Alterna fundamental y quinta con golpe percusivo (chicoteo) si tu estilo lo usa.</p>'+
-      tablatura([48,43,38,33],["Do","So","Re","La"],12,40)+
-      '<details><summary><b>Si tu tololoche está en Mi–La–Re–Sol</b></summary>'+
-      tablatura([43,38,33,28],["So","Re","La","Mi"],12,38)+'</details>'+bajeoHtml(38);
-  }
-  else if(inst==="acordeon"){
-    panel.innerHTML=acordeonHtml();
-  }
-  else if(inst==="vihuela"){
-    panel.innerHTML='<h2 style="font-size:17px">🎸 Vihuela mexicana</h2>'+
-      '<p class="nota-pie">Cinco cuerdas reentrantes La3–Re4–Sol4–Si3–Mi4 (la 3ª, Sol, es la más aguda). En la tablatura van de arriba a abajo: Mi, Si, Sol, Re, La. Es instrumento de rasgueo rítmico.</p>'+
-      tablatura([64,59,67,62,57],["Mi","Si","So","Re","La"],12,64)+
-      tarjetasAcordes(function(a){
-        return{forma:(FORMAS_ACORDE[a.root+"-"+(a.minor?1:0)]||"-----").slice(1),
-          nota:"Orden La Re Sol Si Mi · x = no suena · 0 = al aire"};
-      });
-  }
-  else if(inst==="requinto"){
-    panel.innerHTML=requintoSecuenciaHtml();
-    var bl=$("btnRequintoLento"); if(bl)bl.addEventListener("click",reproducirRequintoLento);
-    var bp2=$("btnRequintoPractica"); if(bp2)bp2.addEventListener("click",function(){
-      estado.instrumento="requinto";
-      iniciarPractica();
-      var sec=document.querySelectorAll("details.sec")[4];
-      if(sec){sec.open=true;sec.scrollIntoView({behavior:"smooth"});}
-    });
-  }
-  else if(inst==="flauta"){
-    var graves=estado.melodia.filter(function(n){return n.midi<60;}).length;
-    panel.innerHTML='<h2 style="font-size:17px">Flauta: notas tal cual suenan</h2>'+
-      '<p class="nota-pie">La flauta no transpone: toca exactamente estas notas.'+
-      (graves?' Ojo: '+graves+' nota(s) están abajo de Do4, fuera del rango normal de la flauta dulce/traversa: súbelas una octava.':"")+'</p>'+
-      listaNotasTexto();
-  }
-}
-document.querySelectorAll("#instGrid .inst-btn").forEach(function(b){
-  b.addEventListener("click",function(){estado.instrumento=b.dataset.inst;var sel=$("instMuestra");if(sel)sel.value=b.dataset.inst;pintarInstrumento();});
-});
-
-/* Patrón de batería sintetizado */
-function tocarPatronBateria(){
-  var ctx=asegurarCtx(), paso=60/estado.bpm/4, t0=ctx.currentTime+0.06;
-  function ruido(t,dur,filtroTipo,frec,vol){
-    var len=Math.floor(ctx.sampleRate*dur), buf=ctx.createBuffer(1,len,ctx.sampleRate);
-    var d=buf.getChannelData(0);
-    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
-    var src=ctx.createBufferSource(); src.buffer=buf;
-    var flt=ctx.createBiquadFilter(); flt.type=filtroTipo; flt.frequency.value=frec;
-    var g=ctx.createGain(); g.gain.value=vol;
-    src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start(t);
-  }
-  function bombo(t){
-    var osc=ctx.createOscillator(), g=ctx.createGain();
-    osc.frequency.setValueAtTime(150,t);
-    osc.frequency.exponentialRampToValueAtTime(45,t+0.12);
-    g.gain.setValueAtTime(0.9,t); g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
-    osc.connect(g); g.connect(ctx.destination); osc.start(t); osc.stop(t+0.18);
-  }
-  for(var compas=0;compas<2;compas++){
-    for(var i=0;i<16;i++){
-      var t=t0+(compas*16+i)*paso;
-      var mPlat=buscarMuestra("bateria",42), mTar=buscarMuestra("bateria",38), mBom=buscarMuestra("bateria",36);
-      if(i%2===0){if(mPlat&&mPlat.buffer)tocarMuestraEn(mPlat,42,t,0.12,0.55);else ruido(t,0.05,"highpass",7000,0.25);}
-      if(i===4||i===12){if(mTar&&mTar.buffer)tocarMuestraEn(mTar,38,t,0.25,0.8);else ruido(t,0.14,"bandpass",1800,0.6);}
-      if(i===0||i===8||i===10){if(mBom&&mBom.buffer)tocarMuestraEn(mBom,36,t,0.3,0.95);else bombo(t);}
-    }
-  }
-}
-
-/* ============ Melodía guía ============ */
-function notaParaInstrumento(midi){
-  var centros={guitarron:42,tololoche:40,acordeon:72,vihuela:64,requinto:64};
-  var centro=centros[estado.instrumento];
-  if(!centro)return midi;
-  var m=midi;
-  while(m<centro-11)m+=12;
-  while(m>centro+11)m-=12;
-  return m;
-}
-function tocarNotaGuia(midiOriginal,durSeg){
-  var ctx=asegurarCtx(), t=ctx.currentTime;
-  var midi=notaParaInstrumento(midiOriginal);
-  var muestra=buscarMuestra(estado.instrumento,midi)||buscarMuestra(estado.instrumento,midiOriginal);
-  if(muestra&&muestra.buffer){
-    estado.guia.osc=tocarMuestraEn(muestra,midi,t,durSeg,0.9);
-    return;
-  }
-  var tipos={guitarra:"triangle",piano:"sine",bajosexto:"triangle",violin:"sawtooth",trompeta:"square",flauta:"sine",voz:"sawtooth",bateria:"triangle",guitarron:"sine",tololoche:"sine",acordeon:"sawtooth",vihuela:"triangle",requinto:"triangle"};
-  var cortes={guitarra:3200,piano:4200,bajosexto:2600,violin:3800,trompeta:3000,flauta:5000,voz:2800,bateria:3000,guitarron:1400,tololoche:1200,acordeon:4200,vihuela:5200,requinto:4600};
-  var osc=ctx.createOscillator(), osc2=ctx.createOscillator(), g=ctx.createGain(), g2=ctx.createGain(), flt=ctx.createBiquadFilter();
-  osc.type=tipos[estado.instrumento]||"triangle"; osc.frequency.value=midiAFreq(midi);
-  osc2.type="sine"; osc2.frequency.value=midiAFreq(midi)*2; g2.gain.value=0.12;
-  flt.type="lowpass"; flt.frequency.value=cortes[estado.instrumento]||3500;
-  var dur=Math.max(0.18,durSeg);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.30,t+0.03);
-  g.gain.exponentialRampToValueAtTime(0.001,t+dur);
-  osc.connect(flt); osc2.connect(g2); g2.connect(flt); flt.connect(g); g.connect(ctx.destination);
-  osc.start(t); osc2.start(t); osc.stop(t+dur+0.05); osc2.stop(t+dur+0.05);
-  estado.guia.osc=osc;
-}
-function resaltarNota(idx){
-  document.querySelectorAll("[data-guia-idx],[data-nota-idx]").forEach(function(el){
-    var i=parseInt(el.dataset.guiaIdx!==undefined?el.dataset.guiaIdx:el.dataset.notaIdx,10);
-    el.classList.toggle("playing",i===idx);
-  });
-  var nota=estado.melodia[idx];
-  document.querySelectorAll("[data-tecla]").forEach(function(el){
-    el.classList.toggle("sonando",!!nota&&parseInt(el.dataset.tecla,10)===nota.midi);
-  });
-}
-function reproducirRequintoLento(){
-  if(!estado.melodia.length)return;
-  detenerGuia(); asegurarCtx();
-  estado.instrumento="requinto";
-  estado.guia.sonando=true;
-  $("btnGuia").disabled=true; $("btnGuiaStop").disabled=false;
-  var acumulado=0, notas=estado.melodia.slice(0,200);
-  notas.forEach(function(n,i){
-    var dur=Math.max(0.65,Math.min(2.4,n.dur*2.2));
-    var timer=setTimeout(function(){
-      if(!estado.guia.sonando)return;
-      resaltarNota(i);
-      document.querySelectorAll("[data-req-idx]").forEach(function(el){
-        var activa=parseInt(el.dataset.reqIdx,10)===i;
-        el.style.background=activa?"var(--acc-soft)":"";
-        el.style.outline=activa?"2px solid var(--acc)":"";
-        if(activa)el.scrollIntoView({block:"nearest",behavior:"smooth"});
-      });
-      tocarNotaGuia(n.midi,dur);
-      if(i===notas.length-1)estado.guia.timers.push(setTimeout(detenerGuia,dur*1000+200));
-    },acumulado*1000);
-    estado.guia.timers.push(timer);
-    acumulado+=dur;
-  });
-}
-function detenerGuia(){
-  estado.guia.sonando=false;
-  document.querySelectorAll("[data-req-idx]").forEach(function(el){el.style.background="";el.style.outline="";});
-  estado.guia.timers.forEach(clearTimeout); estado.guia.timers=[];
-  if(estado.guia.osc){try{estado.guia.osc.stop();}catch(e){} estado.guia.osc=null;}
-  resaltarNota(-1);
-  $("btnGuia").disabled=false; $("btnGuiaStop").disabled=true;
-}
-$("btnGuiaStop").addEventListener("click",detenerGuia);
-$("btnGuia").addEventListener("click",function(){
-  if(!estado.melodia.length)return;
-  detenerGuia(); asegurarCtx();
-  estado.guia.sonando=true;
-  $("btnGuia").disabled=true; $("btnGuiaStop").disabled=false;
-  var factor=estado.practica.velocidad==="lenta"?1.5:1;
-  var acumulado=0;
-  estado.melodia.slice(0,200).forEach(function(n,i){
-    var dur=Math.max(0.28,Math.min(1.1,n.dur))*factor;
-    var timer=setTimeout(function(){
-      if(!estado.guia.sonando)return;
-      resaltarNota(i); tocarNotaGuia(n.midi,dur);
-      if(i===Math.min(200,estado.melodia.length)-1){
-        estado.guia.timers.push(setTimeout(detenerGuia,dur*1000+150));
-      }
-    },acumulado*1000);
-    estado.guia.timers.push(timer);
-    acumulado+=dur;
-  });
-});
-/* ============ Práctica autocorregible ============ */
-document.querySelectorAll("#segVelocidad button").forEach(function(b){
-  b.addEventListener("click",function(){
-    estado.practica.velocidad=b.dataset.vel;
-    document.querySelectorAll("#segVelocidad button").forEach(function(x){
-      x.classList.toggle("sel",x===b);
-    });
-    if(estado.practica.activa)estado.practica.inicioNota=performance.now();
-  });
-});
-function tiempoPorNota(){return estado.practica.velocidad==="lenta"?7000:4000;}
-function feedbackPractica(tipo,texto){
-  var el=$("practicaFeedback");
-  el.className="feedback"+(tipo?" "+tipo:""); el.textContent=texto;
-}
-function pintarRepetir(){
-  var claves=Object.keys(estado.practica.repetir);
-  if(!claves.length){
-    $("listaRepetir").innerHTML='<span class="nota-pie">Todavía ninguna. Las que fallen aparecen aquí para repasarlas.</span>';
-    return;
-  }
-  $("listaRepetir").innerHTML=claves.map(function(k){
-    return '<span class="nchip mal">'+nombreNota(parseInt(k,10))+'<small>falló '+estado.practica.repetir[k]+' vez(es)</small></span>';
-  }).join("");
-}
-function prepararNotaPractica(){
-  var p=estado.practica;
-  p.inicioNota=performance.now();
-  p.estableMidi=null; p.estableDesde=0; p.ultimoErrorMidi=null;
-  var nota=estado.melodia[p.idx];
-  $("practicaEsperada").textContent=nota?nombreNota(nota.midi):"🏁";
-  $("practicaTocada").textContent=nota?"Te estoy escuchando… toca "+nombreNota(nota.midi):"";
-  $("barraTiempo").style.width="100%";
-  pintarPracticaStrip();
-}
-function avanzarPractica(resultado){
-  var p=estado.practica, nota=estado.melodia[p.idx];
-  if(nota){
-    p.resultados[p.idx]=resultado;
-    if(resultado==="mal")p.repetir[nota.midi]=(p.repetir[nota.midi]||0)+1;
-  }
-  p.idx++;
-  pintarRepetir();
-  if(p.idx>=estado.melodia.length){
-    var pct=p.intentos?Math.round(100*p.aciertos/p.intentos):0;
-    detenerPractica("🏁 Práctica terminada. Puntaje "+pct+"% ("+p.aciertos+" bien de "+p.intentos+" intentos). Repasa las notas de la lista «Notas a repetir» y vuelve a intentarlo.");
-    return;
-  }
-  prepararNotaPractica();
-}
-function revisarPractica(){
-  var p=estado.practica; if(!p.activa)return;
-  var nota=estado.melodia[p.idx]; if(!nota)return;
-  var ahora=performance.now();
-  var restante=1-(ahora-p.inicioNota)/tiempoPorNota();
-  $("barraTiempo").style.width=Math.max(0,restante*100)+"%";
-  if(restante<=0){
-    p.intentos++;
-    feedbackPractica("mal","⏰ Se acabó el tiempo en "+nombreNota(nota.midi)+". Queda en tu lista para repetir. Sigue la siguiente.");
-    avanzarPractica("mal");
-    return;
-  }
-  var tocada=estado.mic.midi;
-  if(tocada==null){
-    p.estableMidi=null;
-    $("practicaTocada").textContent="Te estoy escuchando… toca "+nombreNota(nota.midi);
-    return;
-  }
-  $("practicaTocada").textContent="Estás tocando: "+nombreNota(tocada)+" · Esperada: "+nombreNota(nota.midi);
-  if(p.estableMidi!==tocada){p.estableMidi=tocada;p.estableDesde=ahora;return;}
-  var estableMs=ahora-p.estableDesde;
-  if(tocada===nota.midi){
-    if(estableMs>=220){
-      p.intentos++; p.aciertos++;
-      feedbackPractica("bien","✅ ¡Bien! "+nombreNota(nota.midi)+" sonó igual. Sigue la siguiente nota.");
-      avanzarPractica("bien");
-    }
-  }else if(estableMs>=550){
-    var diferencia=nota.midi-tocada;
-    if(p.ultimoErrorMidi===tocada&&ahora-p.ultimoErrorEn<1800)return;
-    p.ultimoErrorMidi=tocada; p.ultimoErrorEn=ahora;
-    p.intentos++;
-    p.repetir[nota.midi]=(p.repetir[nota.midi]||0)+1;
-    pintarRepetir(); pintarPracticaStrip();
-    if(Math.abs(diferencia)===12){
-      feedbackPractica("mal","🎵 Es la nota correcta pero en otra octava: tocaste "+nombreNota(tocada)+", busca "+nombreNota(nota.midi)+" "+(diferencia>0?"una octava más arriba":"una octava más abajo")+".");
-    }else if(diferencia>0){
-      feedbackPractica("mal","♭ Suena baja: tocaste "+nombreNota(tocada)+". Sube "+diferencia+" semitono(s) hasta "+nombreNota(nota.midi)+".");
-    }else{
-      feedbackPractica("mal","♯ Suena alta: tocaste "+nombreNota(tocada)+". Baja "+Math.abs(diferencia)+" semitono(s) hasta "+nombreNota(nota.midi)+".");
-    }
-  }
-}
-function iniciarPractica(){
-  if(!estado.melodia.length){
-    feedbackPractica("mal","Primero carga una melodía: importa un audio, guarda notas con el micrófono o usa el ejemplo.");
-    return;
-  }
-  if(!estado.mic.activo){
-    feedbackPractica("mal","🎤 La práctica necesita el micrófono activo para escucharte y corregirte. Actívalo en la sección 1 y vuelve a pulsar Iniciar práctica.");
-    mostrarEstado("estadoMic","info","Activa el micrófono aquí para poder practicar con autocorrección.");
-    return;
-  }
-  detenerGuia();
-  var p=estado.practica;
-  p.activa=true; p.idx=0; p.aciertos=0; p.intentos=0; p.repetir={}; p.resultados={};
-  $("btnPractica").disabled=true;
-  $("btnEscucharEsperada").disabled=false;
-  $("btnSaltar").disabled=false;
-  $("btnPracticaStop").disabled=false;
-  pintarRepetir();
-  feedbackPractica("","🎯 ¡Vamos! Toca la nota marcada. Si te equivocas te digo cuántos semitonos corregir, y no avanzamos hasta que suene bien (o saltes la nota).");
-  prepararNotaPractica();
-  clearInterval(p.timer);
-  p.timer=setInterval(function(){if(p.activa&&estado.mic.midi==null)revisarPractica();},200);
-}
-function detenerPractica(mensaje){
-  var p=estado.practica;
-  p.activa=false; clearInterval(p.timer);
-  $("btnPractica").disabled=false;
-  $("btnEscucharEsperada").disabled=true;
-  $("btnSaltar").disabled=true;
-  $("btnPracticaStop").disabled=true;
-  $("barraTiempo").style.width="0";
-  if(mensaje)feedbackPractica("",mensaje);
-  pintarPracticaStrip(); pintarRepetir();
-}
-$("btnPractica").addEventListener("click",iniciarPractica);
-$("btnPracticaStop").addEventListener("click",function(){
-  var p=estado.practica;
-  var pct=p.intentos?Math.round(100*p.aciertos/p.intentos):0;
-  detenerPractica("Práctica terminada por ti. Puntaje "+pct+"% ("+p.aciertos+" bien de "+p.intentos+" intentos).");
-});
-$("btnSaltar").addEventListener("click",function(){
-  var p=estado.practica; if(!p.activa)return;
-  var nota=estado.melodia[p.idx];
-  p.intentos++;
-  feedbackPractica("mal","⏭️ Saltaste "+(nota?nombreNota(nota.midi):"")+". Queda en tu lista para repetir.");
-  avanzarPractica("mal");
-});
-$("btnEscucharEsperada").addEventListener("click",function(){
-  var nota=estado.melodia[estado.practica.idx];
-  if(nota){asegurarCtx();tocarNotaGuia(nota.midi,0.8);}
-});
-
-
-/* ============ Separación voz/instrumentos + biblioteca de muestras reales ============ */
-var NOMBRES_INST={guitarra:"Guitarra",piano:"Piano",bateria:"Batería",bajosexto:"Bajo sexto",violin:"Violín",trompeta:"Trompeta",flauta:"Flauta",voz:"Voz",guitarron:"Guitarrón",tololoche:"Tololoche",acordeon:"Acordeón",vihuela:"Vihuela",requinto:"Requinto"};
-function ifft(re,im){
-  var n=re.length,i;
-  for(i=0;i<n;i++)im[i]=-im[i];
-  fft(re,im);
-  for(i=0;i<n;i++){re[i]/=n;im[i]=-im[i]/n;}
-}
-function asegurarAudioDecodificado(progreso){
-  if(estado.audioBuffer)return Promise.resolve(estado.audioBuffer);
-  if(!estado.archivo)return Promise.reject(new Error("sin archivo"));
-  asegurarCtx();
-  return decodificarArchivo(estado.archivo,progreso).then(function(audio){
-    estado.audioBuffer=audio;
-    $("btnSeparar").disabled=false; $("btnExtraerMuestras").disabled=false;
-    return audio;
-  });
-}
-function wavBlob(canales,sr){
-  var numCan=canales.length, len=canales[0].length, bytes=44+len*numCan*2;
-  var buffer=new ArrayBuffer(bytes), v=new DataView(buffer);
-  function txt(off,str){for(var i=0;i<str.length;i++)v.setUint8(off+i,str.charCodeAt(i));}
-  txt(0,"RIFF"); v.setUint32(4,bytes-8,true); txt(8,"WAVE"); txt(12,"fmt ");
-  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,numCan,true);
-  v.setUint32(24,sr,true); v.setUint32(28,sr*numCan*2,true);
-  v.setUint16(32,numCan*2,true); v.setUint16(34,16,true);
-  txt(36,"data"); v.setUint32(40,len*numCan*2,true);
-  var off=44;
-  for(var i=0;i<len;i++)for(var c=0;c<numCan;c++){
-    var x=Math.max(-1,Math.min(1,canales[c][i]||0));
-    v.setInt16(off,x<0?x*32768:x*32767,true); off+=2;
-  }
-  return new Blob([buffer],{type:"audio/wav"});
-}
-function pesoVoz(freq){
-  if(freq<65)return 0.02;
-  if(freq<150)return 0.25+0.55*(freq-65)/85;
-  if(freq<3600)return 1;
-  if(freq<6500)return 1-0.72*(freq-3600)/2900;
-  return 0.10;
-}
-function separarVozInstrumentos(){
-  var btn=$("btnSeparar");
-  if(!estado.archivo){mostrarEstado("estadoSeparacion","error","Primero elige una canción en la sección 2.");return;}
-  btn.disabled=true; btn.textContent="⏳ Leyendo la canción…";
-  asegurarAudioDecodificado(function(pct,msg){btn.textContent="⏳ "+msg+" "+pct+"%";}).then(function(audio){
-    var sr=audio.sampleRate, len=audio.length;
-    var izq=audio.getChannelData(0);
-    var der=audio.numberOfChannels>1?audio.getChannelData(1):izq;
-    var estereo=audio.numberOfChannels>1;
-    var N=2048,HOP=1024;
-    var ventana=new Float32Array(N), i;
-    for(i=0;i<N;i++)ventana[i]=0.5-0.5*Math.cos(2*Math.PI*i/(N-1));
-    var voz=new Float32Array(len), norma=new Float32Array(len);
-    var frames=Math.max(1,Math.ceil(Math.max(0,len-N)/HOP)+1), f=0;
-    mostrarEstado("estadoSeparacion","info","Separando por frecuencias y centro del estéreo… en canciones largas puede tardar un poco. No cierres la página.");
-    function bloque(){
-      var fin=Math.min(frames,f+90);
-      for(;f<fin;f++){
-        var base=f*HOP;
-        var reL=new Float64Array(N),imL=new Float64Array(N),reR=new Float64Array(N),imR=new Float64Array(N);
-        for(i=0;i<N;i++){
-          var idx=base+i, w=ventana[i];
-          reL[i]=(idx<len?izq[idx]:0)*w;
-          reR[i]=(idx<len?der[idx]:0)*w;
-        }
-        fft(reL,imL); if(estereo)fft(reR,imR); else {reR.set(reL);imR.set(imL);}
-        var reV=new Float64Array(N),imV=new Float64Array(N);
-        for(var b=0;b<N;b++){
-          var bin=b<=N/2?b:N-b, freq=bin*sr/N;
-          var midRe=(reL[b]+reR[b])/2, midIm=(imL[b]+imR[b])/2;
-          var sideRe=(reL[b]-reR[b])/2, sideIm=(imL[b]-imR[b])/2;
-          var magMid=Math.hypot(midRe,midIm), magSide=Math.hypot(sideRe,sideIm);
-          var centro=estereo?magMid/(magMid+magSide+1e-9):0.82;
-          var mascara=pesoVoz(freq)*Math.pow(centro,estereo?1.7:1);
-          if(freq<150)mascara*=0.45; /* bombo y bajo centrados se quedan más en instrumentos */
-          reV[b]=midRe*mascara; imV[b]=midIm*mascara;
-        }
-        ifft(reV,imV);
-        for(i=0;i<N;i++){
-          var pos=base+i; if(pos>=len)break;
-          voz[pos]+=reV[i]; norma[pos]+=ventana[i];
-        }
-      }
-      btn.textContent="⏳ Separando… "+Math.round(100*f/frames)+"%";
-      if(f<frames){setTimeout(bloque,0);return;}
-      var instL=new Float32Array(len),instR=new Float32Array(len);
-      for(i=0;i<len;i++){
-        if(norma[i]>0.0001)voz[i]/=norma[i];
-        voz[i]=Math.max(-1,Math.min(1,voz[i]));
-        instL[i]=Math.max(-1,Math.min(1,izq[i]-voz[i]));
-        instR[i]=Math.max(-1,Math.min(1,der[i]-voz[i]));
-      }
-      if(estado.stems.vozUrl)URL.revokeObjectURL(estado.stems.vozUrl);
-      if(estado.stems.instUrl)URL.revokeObjectURL(estado.stems.instUrl);
-      estado.stems.vozUrl=URL.createObjectURL(wavBlob([voz],sr));
-      estado.stems.instUrl=URL.createObjectURL(wavBlob(estereo?[instL,instR]:[instL],sr));
-      var baseNombre=(estado.archivo.name||"cancion").replace(/\.[^.]+$/,"").replace(/[^\wáéíóúñ -]+/gi,"").trim()||"cancion";
-      $("audioVoz").src=estado.stems.vozUrl;
-      $("audioInstrumentos").src=estado.stems.instUrl;
-      var dv=$("descargarVoz"),di=$("descargarInstrumentos");
-      dv.href=estado.stems.vozUrl; dv.download=baseNombre+" - voz aproximada.wav"; dv.removeAttribute("aria-disabled");
-      di.href=estado.stems.instUrl; di.download=baseNombre+" - instrumentos aproximado.wav"; di.removeAttribute("aria-disabled");
-      btn.disabled=false; btn.textContent="🎚️ Separar voz e instrumentos";
-      mostrarEstado("estadoSeparacion","ok","✅ Listo: escucha o descarga la voz y los instrumentos por separado. Es aproximado: si queda voz en la pista, es normal en una mezcla ya terminada."+(audio.esWavPorTrozos?" Tu WAV original queda intacto; la pista separada sale en mono ligero para que el teléfono aguante el proceso.":estereo?"":" Tu archivo es mono, por eso la separación es más limitada."));
-    }
-    bloque();
-  }).catch(function(){
-    btn.disabled=false; btn.textContent="🎚️ Separar voz e instrumentos";
-    mostrarEstado("estadoSeparacion","error","No pude decodificar esta canción para separarla. Prueba con MP3, WAV, WEBM, OGG o M4A; si es WMA, conviértelo a MP3.");
-  });
-}
-$("btnSeparar").addEventListener("click",separarVozInstrumentos);
-
-/* --- IndexedDB: biblioteca local de muestras --- */
-function abrirDB(){
-  return new Promise(function(resolve,reject){
-    if(!window.indexedDB){reject(new Error("sin IndexedDB"));return;}
-    var req=indexedDB.open("notas-musicales-ia",1);
-    req.onupgradeneeded=function(){req.result.createObjectStore("muestras",{keyPath:"id"});};
-    req.onsuccess=function(){resolve(req.result);};
-    req.onerror=function(){reject(req.error);};
-  });
-}
-function dbOperacion(modo,fn){
-  return abrirDB().then(function(db){
-    return new Promise(function(resolve,reject){
-      var tx=db.transaction("muestras",modo), store=tx.objectStore("muestras");
-      var req=fn(store);
-      if(req){req.onsuccess=function(){resolve(req.result);};req.onerror=function(){reject(req.error);};}
-      tx.oncomplete=function(){db.close();if(!req)resolve();};
-      tx.onerror=function(){reject(tx.error);};
-    });
-  });
-}
-function decodificarMuestra(entry){
-  if(entry.buffer)return Promise.resolve(entry.buffer);
-  if(!entry.blob)return Promise.resolve(null);
-  var ctx=estado.audioCtx;
-  if(!ctx&&window.OfflineAudioContext)ctx=new OfflineAudioContext(1,1,44100);
-  if(!ctx)return Promise.resolve(null);
-  return leerTrozo(entry.blob).then(function(buf){
-    return ctx.decodeAudioData(buf.slice(0));
-  }).then(function(audio){entry.buffer=audio;return audio;}).catch(function(){return null;});
-}
-function pintarBiblioteca(){
-  var porInst={};
-  Object.keys(estado.muestras).forEach(function(id){
-    var m=estado.muestras[id];
-    if(!porInst[m.inst])porInst[m.inst]=[];
-    porInst[m.inst].push(m);
-  });
-  var insts=Object.keys(porInst);
-  if(!insts.length){
-    $("listaMuestras").innerHTML='<span class="nota-pie">Biblioteca vacía por ahora: la melodía guía usa sonido sintetizado.</span>';
-    return;
-  }
-  $("listaMuestras").innerHTML=insts.map(function(inst){
-    var lista=porInst[inst].sort(function(a,b){return a.midi-b.midi;});
-    var detalle=inst==="bateria"
-      ? lista.map(function(m){return m.midi===36?"Bombo":m.midi===38?"Tarola":"Platillo";}).join(", ")
-      : lista.map(function(m){return nombreNota(m.midi);}).join(", ");
-    return '<span class="cchip">'+(NOMBRES_INST[inst]||inst)+' · '+lista.length+' muestra(s)<small>'+esc(detalle)+'</small></span>';
-  }).join("");
-}
-function cargarBiblioteca(){
-  dbOperacion("readonly",function(store){return store.getAll();}).then(function(items){
-    (items||[]).forEach(function(m){estado.muestras[m.id]=m;});
-    estado.bibliotecaLista=true;
-    pintarBiblioteca();
-    return Promise.all(Object.keys(estado.muestras).map(function(id){return decodificarMuestra(estado.muestras[id]);}));
-  }).then(function(){
-    if(Object.keys(estado.muestras).length)
-      mostrarEstado("estadoMuestras","ok","Biblioteca cargada desde este teléfono: la melodía guía ya usa los sonidos reales guardados cuando el instrumento coincide.");
-  }).catch(function(){
-    estado.bibliotecaLista=true; pintarBiblioteca();
-  });
-}
-function buscarMuestra(inst,midi){
-  var mejor=null,mejorDif=99;
-  Object.keys(estado.muestras).forEach(function(id){
-    var m=estado.muestras[id];
-    if(m.inst!==inst)return;
-    var dif=Math.abs(m.midi-midi);
-    if(dif<mejorDif){mejorDif=dif;mejor=m;}
-  });
-  return mejorDif<=12?mejor:null;
-}
-function tocarMuestraEn(entry,midiDestino,cuando,durSeg,volumen){
-  var ctx=asegurarCtx();
-  var src=ctx.createBufferSource(); src.buffer=entry.buffer;
-  src.playbackRate.value=Math.pow(2,(midiDestino-entry.midi)/12);
-  var g=ctx.createGain(), dur=Math.max(0.12,durSeg||0.6);
-  g.gain.setValueAtTime(0.0001,cuando);
-  g.gain.exponentialRampToValueAtTime(volumen||0.9,cuando+0.015);
-  g.gain.setValueAtTime(volumen||0.9,cuando+Math.max(0.03,dur-0.08));
-  g.gain.exponentialRampToValueAtTime(0.001,cuando+dur);
-  src.connect(g); g.connect(ctx.destination);
-  src.start(cuando); src.stop(cuando+dur+0.05);
-  return src;
-}
-function recortarMuestra(audio,inicioSeg,durSeg){
-  if(audio.wavInfo)return recortarMuestraNativa(audio.wavInfo,inicioSeg,durSeg);
-  return Promise.resolve(recortarMuestraBuffer(audio,inicioSeg,durSeg));
-}
-function recortarMuestraNativa(info,inicioSeg,durSeg){
-  /* Lee solo el tramo necesario del WAV original: estéreo y frecuencia nativos */
-  var sr=info.sr, inicio=Math.max(0,Math.floor(inicioSeg*sr));
-  var frames=Math.floor(durSeg*sr);
-  var desde=info.dataOff+inicio*info.stride, hasta=desde+frames*info.stride;
-  return leerTrozo(info.archivo.slice(desde,Math.min(info.archivo.size,hasta))).then(function(buf){
-    var dv=new DataView(buf), n=Math.floor(buf.byteLength/info.stride);
-    if(n<sr*0.08)return null;
-    var canales=[],pico=0,c,i;
-    for(c=0;c<info.canales;c++)canales.push(new Float32Array(n));
-    function valor(o){
-      if(info.formato===3)return info.bits===64?dv.getFloat64(o,true):dv.getFloat32(o,true);
-      if(info.bits===8)return (dv.getUint8(o)-128)/128;
-      if(info.bits===16)return dv.getInt16(o,true)/32768;
-      if(info.bits===24){var x=dv.getUint8(o)|(dv.getUint8(o+1)<<8)|(dv.getUint8(o+2)<<16);if(x&8388608)x-=16777216;return x/8388608;}
-      return dv.getInt32(o,true)/2147483648;
-    }
-    for(i=0;i<n;i++){
-      var fade=Math.min(1,i/(sr*0.008),(n-i)/(sr*0.06));
-      for(c=0;c<info.canales;c++){
-        canales[c][i]=valor(i*info.stride+c*info.bytesMuestra)*fade;
-        if(Math.abs(canales[c][i])>pico)pico=Math.abs(canales[c][i]);
-      }
-    }
-    if(pico<0.01)return null;
-    var ganancia=Math.min(3,0.89/pico);
-    canales.forEach(function(canal){for(var j=0;j<canal.length;j++)canal[j]*=ganancia;});
-    return{canales:canales,sr:sr,pico:pico};
-  }).catch(function(){return null;});
-}
-function recortarMuestraBuffer(audio,inicioSeg,durSeg){
-  var sr=audio.sampleRate, inicio=Math.max(0,Math.floor(inicioSeg*sr));
-  var len=Math.min(Math.floor(durSeg*sr),audio.length-inicio);
-  if(len<sr*0.08)return null;
-  var canales=[],pico=0,c,i;
-  for(c=0;c<audio.numberOfChannels;c++){
-    var datos=audio.getChannelData(c), salida=new Float32Array(len);
-    for(i=0;i<len;i++){
-      var fadeIn=Math.min(1,i/(sr*0.008)), fadeOut=Math.min(1,(len-i)/(sr*0.06));
-      salida[i]=datos[inicio+i]*Math.min(fadeIn,fadeOut);
-      if(Math.abs(salida[i])>pico)pico=Math.abs(salida[i]);
-    }
-    canales.push(salida);
-  }
-  if(pico<0.01)return null;
-  var ganancia=Math.min(3,0.89/pico);
-  canales.forEach(function(canal){for(var j=0;j<canal.length;j++)canal[j]*=ganancia;});
-  return{canales:canales,sr:sr,pico:pico};
-}
-function guardarMuestra(entry,recorte){
-  var existente=estado.muestras[entry.id];
-  if(existente&&existente.score>entry.score+0.15)return Promise.resolve("conservada");
-  entry.blob=wavBlob(recorte.canales,recorte.sr);
-  var ctx=asegurarCtx();
-  entry.buffer=ctx.createBuffer(recorte.canales.length,recorte.canales[0].length,recorte.sr);
-  recorte.canales.forEach(function(canal,c){entry.buffer.copyToChannel(canal,c);});
-  estado.muestras[entry.id]=entry;
-  var guardable={id:entry.id,inst:entry.inst,midi:entry.midi,score:entry.score,fuente:entry.fuente,blob:entry.blob};
-  return dbOperacion("readwrite",function(store){return store.put(guardable);})
-    .then(function(){return existente?"mejorada":"nueva";})
-    .catch(function(){return existente?"mejorada":"nueva";});
-}
-function extraerMuestras(){
-  var btn=$("btnExtraerMuestras"), inst=$("instMuestra").value;
-  if(!estado.archivo){mostrarEstado("estadoMuestras","error","Primero importa una canción en la sección 2.");return;}
-  if(estado.fuente!=="canción importada"||!estado.melodia.length){
-    mostrarEstado("estadoMuestras","error","Primero pulsa «Analizar canción y darme las notas»: con esas notas busco los tramos limpios de cada sonido.");
-    return;
-  }
-  btn.disabled=true; btn.textContent="⏳ Buscando sonidos limpios…";
-  asegurarAudioDecodificado().then(function(audio){
-    var sr=audio.sampleRate, mono=audio.getChannelData(0);
-    var candidatos={};
-    function considerar(midi,inicio,dur,score){
-      if(!candidatos[midi]||score>candidatos[midi].score)
-        candidatos[midi]={midi:midi,inicio:inicio,dur:dur,score:score};
-    }
-    if(inst==="bateria"){
-      var hop=512,ventana=1024,prevRms=0,ultimo=-1;
-      for(var pos=0;pos+ventana<audio.length;pos+=hop){
-        var suma=0,cruces=0,suave=0,sumaSuave=0;
-        for(var i=0;i<ventana;i++){
-          var v=mono[pos+i]; suma+=v*v;
-          if(i&&((v>=0)!==(mono[pos+i-1]>=0)))cruces++;
-          suave+= (v-suave)*0.08; sumaSuave+=suave*suave;
-        }
-        var rms=Math.sqrt(suma/ventana), zcr=cruces/ventana;
-        var ratioGraves=sumaSuave/Math.max(1e-9,suma);
-        if(rms>0.045&&rms>prevRms*1.75&&pos-ultimo>sr*0.11){
-          ultimo=pos;
-          var clase=ratioGraves>0.42?36:(zcr>0.16?42:38);
-          considerar(clase,pos/sr,0.30,rms*3+(clase===36?ratioGraves:zcr));
-        }
-        prevRms=rms;
-      }
-    }else{
-      estado.melodia.forEach(function(n){
-        if(n.dur<0.16)return;
-        var inicio=n.start+0.025, dur=Math.min(1.15,Math.max(0.20,n.dur));
-        var pos=Math.floor(inicio*sr), len=Math.min(4096,audio.length-pos);
-        if(len<1024)return;
-        var trozo=mono.slice(pos,pos+len), suma=0,pico=0;
-        for(var i=0;i<len;i++){suma+=trozo[i]*trozo[i];if(Math.abs(trozo[i])>pico)pico=Math.abs(trozo[i]);}
-        var rms=Math.sqrt(suma/len);
-        if(rms<0.018||pico>0.995)return;
-        var tono=detectarTono(trozo,sr), bonus=0;
-        if(tono.freq>0){
-          var dif=Math.abs(Math.round(freqAMidi(tono.freq))-n.midi);
-          bonus=dif===0?1.2:(dif===12?0.45:0);
-        }
-        var score=bonus+Math.min(1,n.dur)*0.8+Math.min(0.7,rms*2.2);
-        considerar(n.midi,inicio,dur,score);
-      });
-    }
-    var lista=Object.keys(candidatos).map(function(k){return candidatos[k];})
-      .sort(function(a,b){return b.score-a.score;}).slice(0,36);
-    if(!lista.length)throw new Error("sin candidatos");
-    var conteo={nueva:0,mejorada:0,conservada:0};
-    return lista.reduce(function(cadena,cand){
-      return cadena.then(function(){
-        return recortarMuestra(audio,cand.inicio,cand.dur).then(function(recorte){
-        if(!recorte)return;
-        return guardarMuestra({
-          id:inst+"-"+cand.midi,inst:inst,midi:cand.midi,score:cand.score,
-          fuente:estado.archivo.name
-        },recorte).then(function(res){conteo[res]++;});
-        });
-      });
-    },Promise.resolve()).then(function(){return conteo;});
-  }).then(function(conteo){
-    pintarBiblioteca();
-    if(inst!=="voz"){estado.instrumento=inst;pintarInstrumento();}
-    btn.disabled=false; btn.textContent="🧠 Extraer sonidos reales de esta canción";
-    mostrarEstado("estadoMuestras","ok","✅ Sonidos reales de "+(NOMBRES_INST[inst]||inst)+" guardados en este teléfono: "+conteo.nueva+" nueva(s), "+conteo.mejorada+" mejorada(s), "+conteo.conservada+" conservada(s) porque ya había una más limpia. Ahora pulsa «Probar sonido» o escucha la melodía guía: usa este timbre real y solo sintetiza si falta una muestra cercana.");
-  }).catch(function(){
-    btn.disabled=false; btn.textContent="🧠 Extraer sonidos reales de esta canción";
-    mostrarEstado("estadoMuestras","error","No encontré tramos limpios suficientes en esta canción para ese instrumento. Prueba con otra canción donde ese sonido se oiga claro, o sube la sensibilidad y vuelve a analizar.");
-  });
-}
-$("btnExtraerMuestras").addEventListener("click",extraerMuestras);
-$("instMuestra").addEventListener("change",function(){
-  if(this.value!=="voz"){estado.instrumento=this.value;pintarInstrumento();}
-});
-$("btnProbarMuestras").addEventListener("click",function(){
-  var inst=$("instMuestra").value;
-  asegurarCtx();
-  if(inst==="bateria"){estado.instrumento="bateria";pintarInstrumento();tocarPatronBateria();
-    mostrarEstado("estadoMuestras","info",buscarMuestra("bateria",36)?"Patrón con golpes reales guardados cuando están disponibles.":"Todavía no hay golpes reales de batería: suena el patrón sintetizado.");
-    return;
-  }
-  estado.instrumento=inst; pintarInstrumento();
-  var notasPorInst={voz:[60,64,67,72],guitarron:[33,38,43,45],tololoche:[33,38,43,48],acordeon:[67,72,76,79],vihuela:[57,62,64,67],requinto:[57,60,64,69]};
-  var notas=notasPorInst[inst]||[52,55,59,64];
-  notas.forEach(function(midi,i){
-    setTimeout(function(){tocarNotaGuia(midi,0.65);},i*420);
-  });
-  mostrarEstado("estadoMuestras","info",buscarMuestra(inst,notas[0])
-    ?"Escuchas el timbre real guardado de "+(NOMBRES_INST[inst]||inst)+", ajustado de tono para cada nota."
-    :"Todavía no hay muestra real de "+(NOMBRES_INST[inst]||inst)+": suena el sintetizador de respaldo.");
-});
-$("btnBorrarMuestras").addEventListener("click",function(){
-  estado.muestras={}; pintarBiblioteca();
-  dbOperacion("readwrite",function(store){return store.clear();}).catch(function(){});
-  mostrarEstado("estadoMuestras","info","Biblioteca borrada de este teléfono. La melodía guía vuelve al sonido sintetizado hasta que extraigas muestras de otra canción.");
-});
-
-/* ============ Inicio ============ */
-cargarEjemplo();
-cargarBiblioteca();
-</script>
-<script>
-document.querySelectorAll('details.sec').forEach(function(d){d.addEventListener('toggle',function(){if(d.open){document.querySelectorAll('details.sec[open]').forEach(function(o){if(o!==d)o.open=false;});}});});
-</script>
-</body>
-</html>
+      <h2 style="font-size:16px;margin-top:12px">📌 Notas a repetir</h2>
+      <
