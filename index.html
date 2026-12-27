@@ -30,7 +30,6 @@ audio{width:100%;margin:6px 0}input[type=range]{width:100%;accent-color:var(--ac
 pre{font:12.5px/1.45 ui-monospace,monospace;background:var(--dark);color:#fde68a;padding:10px;border-radius:10px;overflow-x:auto;margin:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left}th{color:var(--mut);font-size:11.5px;text-transform:uppercase}
 canvas{width:100%;height:90px;background:var(--dark);border-radius:10px;display:block;margin:6px 0}.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;width:0;background:var(--acc2)}
-.meter{background:var(--line);border-radius:9px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),#eab308,var(--bad))}
 .fb{font-weight:800;text-align:center;padding:11px;border-radius:12px;background:var(--bg);border:1px solid var(--line);margin:8px 0}.fb.ok{background:var(--goodb);color:var(--good)}.fb.no{background:var(--badb);color:var(--bad)}
 .seg{display:flex;border:2px solid var(--line);border-radius:11px;overflow:hidden;margin:8px 0}.seg button{flex:1;border:0;border-radius:0;background:var(--bg);min-height:42px}.seg button.sel{background:var(--acc);color:#fff}
 </style>
@@ -74,7 +73,7 @@ canvas{width:100%;height:90px;background:var(--dark);border-radius:10px;display:
 <details>
 <summary>🎚️ 3. Aislar pista para ensayar</summary>
 <div class="body">
-<p class="mut">Separa la canción activa en pistas aproximadas por frecuencia y estéreo (no es IA de estudio, es filtro por bandas).</p>
+<p class="mut">Separa la canción activa en pistas aproximadas por frecuencia y estéreo (filtro por bandas, no IA de estudio).</p>
 <select id="pType">
 <option value="voz">🎤 Voz (centro, medios)</option>
 <option value="inst">🎸 Instrumentos (sin voz)</option>
@@ -135,7 +134,7 @@ const nAc=a=>N[a.root]+(a.minor?" menor":" mayor");
 
 const S={
   mel:[],ch:[],bpm:92,key:"Do mayor",src:"ejemplo en Do mayor",inst:"guitarra",
-  songs:[],act:null,ctx:null,stem:null,stems:null,muestras:{},
+  songs:[],act:null,ctx:null,stem:null,
   mic:{on:false,stream:null,an:null,raf:0,midi:null,hist:[]},
   guia:{on:false,timers:[],osc:null},
   mix:{srcs:[],on:false},
@@ -324,7 +323,6 @@ function activar(id){
   clr("aMsg"); msg("fMsg","ok","✅ Canción activa: "+c.nombre+" ("+(c.size/1048576).toFixed(1)+" MB).");
   renderAll(); pintarQueue();
 }
-/* Copia bytes inmediatamente al seleccionar */
 function copiarArchivo(file){
   return new Promise(res=>{
     const c={id:uid(),nombre:file.name||"audio",file,bytes:null,url:null,est:"copiando",size:file.size||0,mel:null,ch:null};
@@ -373,10 +371,11 @@ function wavTrozos(blob,prog){
   return leer(blob.slice(0,Math.min(12,blob.size))).then(async cab=>{
     const v=new DataView(cab);
     if(cab.byteLength<12||!["RIFF","RF64"].includes(ascii(v,0,4))||ascii(v,8,4)!=="WAVE") throw Error("no-wav");
-    let fmt=null,dataOff=-1,dataLen=0,off=12,ds64=0;
-    while(off+8<=blob.size&&!(fmt&&dataOff>=0)){
+    let fmt=null,dataOff=-1,dataLen=0,off=12,ds64=0,vueltas=0;
+    while(off+8<=blob.size && vueltas++<50){
       const h=await leer(blob.slice(off,off+8)),hv=new DataView(h);
-      const id=ascii(hv,0,4),tam=hv.getUint32(4,true),ini=off+8,sal=tam+(tam%2);
+      const id=ascii(hv,0,4),tam=hv.getUint32(4,true),ini=off+8;
+      let salto=tam+(tam%2); if(salto<8)salto=8;
       if(id==="fmt "){
         const fb=await leer(blob.slice(ini,Math.min(blob.size,ini+Math.min(tam,64)))),fv=new DataView(fb);
         fmt={form:fv.getUint16(0,true),can:fv.getUint16(2,true),sr:fv.getUint32(4,true),align:fv.getUint16(12,true),bits:fv.getUint16(14,true)};
@@ -384,15 +383,18 @@ function wavTrozos(blob,prog){
       }else if(id==="ds64"&&tam>=28){
         const db=await leer(blob.slice(ini,ini+28)),dv=new DataView(db);
         ds64=dv.getUint32(8,true)+dv.getUint32(12,true)*4294967296;
-      }else if(id==="data"){dataOff=ini;dataLen=(tam===4294967295&&ds64)?ds64:tam;}
-      off=ini+sal;
-      prog?.(Math.min(5,100*off/blob.size),"Leyendo WAV…");
+      }else if(id==="data"){
+        dataOff=ini; dataLen=(tam===4294967295&&ds64)?ds64:(blob.size-ini);
+        break;
+      }
+      off=ini+salto;
+      if(prog)prog(Math.min(5,100*off/blob.size),"Leyendo WAV…");
     }
     if(!fmt||dataOff<0)throw Error("WAV incompleto");
-    if(![1,3].includes(fmt.form))throw Error("WAV comprimido");
+    if(![1,3].includes(fmt.form))throw Error("WAV comprimido formato "+fmt.form);
     const bytes=Math.ceil(fmt.bits/8), stride=fmt.align>=fmt.can*bytes?fmt.align:fmt.can*bytes;
     const disp=Math.max(0,Math.min(dataLen,blob.size-dataOff)), frames=Math.floor(disp/stride);
-    if(frames<fmt.sr*.2)throw Error("WAV muy corto");
+    if(frames<fmt.sr*.2)throw Error("WAV muy corto ("+frames+" frames)");
     const sr=Math.min(22050,fmt.sr), razon=fmt.sr/sr, total=Math.max(1,Math.floor(frames/razon)), mono=new Float32Array(total);
     const TROZO=1048576-(1048576%stride);
     let pos=dataOff,fin=dataOff+frames*stride,fr=0,si=0,sum=0,cnt=0;
@@ -413,7 +415,7 @@ function wavTrozos(blob,prog){
         sum+=mz;cnt++;
       }
       pos=hasta;
-      prog?.(5+94*(pos-dataOff)/Math.max(1,fin-dataOff),"Leyendo WAV…");
+      if(prog)prog(5+94*(pos-dataOff)/Math.max(1,fin-dataOff),"Leyendo WAV ("+(blob.size/1048576).toFixed(1)+" MB)…");
       await new Promise(r=>setTimeout(r,0));
     }
     if(cnt&&si<total)mono[si]=sum/cnt;
@@ -427,14 +429,19 @@ async function decodActiva(prog){
   ctx();
   const wav=/\.wav$/i.test(c.nombre)||/wav/i.test(c.file?.type||"");
   const blob=new Blob([c.bytes],{type:c.file?.type||"audio/mpeg"});
-  if(!wav&&c.bytes.byteLength<20*1048576){
-    c.buf=await S.ctx.decodeAudioData(c.bytes.slice(0)); return c.buf;
+  let errWav=null;
+  if(wav||c.bytes.byteLength>=20*1048576){
+    try{
+      c.buf=await wavTrozos(blob,prog);
+      return c.buf;
+    }catch(e){errWav=e;}
   }
   try{
-    c.buf=await wavTrozos(blob,prog); return c.buf;
+    if(prog)prog(10,"Decodificando con el navegador…");
+    c.buf=await S.ctx.decodeAudioData(c.bytes.slice(0));
+    return c.buf;
   }catch(e){
-    if(/no-wav|comprimido/.test(e.message)){c.buf=await S.ctx.decodeAudioData(c.bytes.slice(0));return c.buf;}
-    throw e;
+    throw Error((errWav?"WAV: "+errWav.message+" · ":"")+"Chrome: "+(e.message||"no soportado"));
   }
 }
 $("sens").oninput=function(){$("sensV").textContent=this.value;};
@@ -449,8 +456,8 @@ $("bAn").onclick=async function(){
     c.mel=S.mel.slice();c.ch=S.ch.slice();c.bpm=S.bpm;c.key=S.key;c.est="listo";c.buf=audio;
     pintarQueue();
   }catch(e){
-    c.est="error";c.err=e.message;pintarQueue();
-    msg("aMsg","err","No pude decodificar ("+(e.message||"error")+"). Prueba MP3 o WAV PCM.");
+    c.est="error"; c.err=e.message; pintarQueue();
+    msg("aMsg","err","Error al analizar: "+(e.message||"desconocido")+". Prueba convertir el WAV a 16 bits PCM o usar el MP3.");
   }
   this.disabled=false; this.textContent="🔍 Analizar canción activa";
 };
